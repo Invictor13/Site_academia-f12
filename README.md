@@ -7,6 +7,13 @@ como informações vazam pelo navegador — e como se proteger.
 
 ## Como funciona
 
+A academia é uma **parede de terminais** (sala de vigilância): cada lição é
+uma TV/CMD. Lição futura aparece em **chiado**, fora do ar, sem revelar o
+tema; concluir uma lição **sintoniza** a próxima tela, que passa a mostrar o
+nome do tema. No celular, a parede se organiza em blocos por módulo, cada um
+com seus terminais. Atrás, ambientação só visual: chuva de código sutil,
+poeira na luz, scanlines e glow verde/azul de terminal.
+
 A academia é o guia: trilha de aulas com tutorial, dicas e validação de flag.
 Cada atividade abre um **site espantalho** em outra aba — uma página simulada
 (loja, empresa, painel, intranet) com a vulnerabilidade plantada. A flag
@@ -28,8 +35,10 @@ Cada atividade abre um **site espantalho** em outra aba — uma página simulada
 ```
 index.html                  academia (guia + validação)
 alvo/*.html                 sites espantalho, um por atividade
-assets/css/                 base · layout · componentes
-assets/js/app.js            orquestra a trilha
+assets/css/                 base · layout · componentes · terminais (parede CRT)
+assets/js/app.js            orquestra parede de canais + aula + validação
+assets/js/chiado.js         estática de TV fora do ar (canvas leve)
+assets/js/ambiente.js       chuva Matrix sutil + poeira (só visual)
 assets/js/modulos.js        módulos da trilha
 assets/js/registro.js       ordem das aulas
 assets/js/aulas/aNN.js      uma aula + atividade por arquivo

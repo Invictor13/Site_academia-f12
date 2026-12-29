@@ -8,8 +8,9 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/layout.css">
 <link rel="stylesheet" href="assets/css/componentes.css">
+<link rel="stylesheet" href="assets/css/terminais.css">
 </head>
-<body>
+<body class="vista-parede">
 <header class="topo"><div class="topo-interno">
   <a class="marca" href="./" aria-label="Academia F12 — início">
     <span class="marca-emblema" aria-hidden="true">&lt;/&gt;</span>
@@ -17,15 +18,12 @@
   </a>
   <div class="placar">
     <span><strong id="pontos">0</strong> <span class="rotulo">pontos</span></span>
-    <span><strong id="feitas">0/10</strong> <span class="rotulo">atividades</span></span>
+    <span><strong id="feitas">0/10</strong> <span class="rotulo">canais</span></span>
     <button id="resetar" type="button">resetar</button>
   </div>
 </div></header>
 
-<main class="pagina">
-  <nav class="trilha" id="trilha" aria-label="Trilha de aulas"></nav>
-  <div class="conteudo" id="conteudo"></div>
-</main>
+<main id="app"></main>
 
 <footer class="rodape">Academia F12 · projeto de estudos de Victor Viana ·
   treine só em páginas suas ou autorizadas — aqui dentro, fuce tudo.</footer>
