@@ -2,10 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Academia F12 — aprenda DevTools na prática</title>
 <meta name="description" content="Site-laboratório em português para ensinar e aprender F12/DevTools: DOM, Network, cookies, Console e como informações vazam — e como se defender.">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/componentes.css">
 </head>
 <body>
 <!-- ============================================================
@@ -16,34 +18,42 @@
      Sua primeira flag: OKAMI{comentario_nao_e_esconderijo}
      Cole ela no campo da Missão 01. Bom treino!
      ============================================================ -->
-<header class="topo">
-  <div class="wrap">
-    <p class="kicker">LABORATÓRIO SEGURO · DEVTOOLS NA PRÁTICA</p>
-    <h1>Academia <span class="verde">F12</span></h1>
-    <p class="sub">A página mostra uma coisa. O navegador sabe outra. Aqui você aprende a abrir o capô da web — e a entender como informações vazam, para nunca deixar as suas vazarem.</p>
-    <div class="placar">
-      <div><strong id="pontos">0</strong><span>pontos</span></div>
-      <div><strong id="feitas">0/10</strong><span>missões</span></div>
-      <button id="resetar" type="button">Resetar progresso</button>
-    </div>
-    <p class="etica">⚖️ Regra da academia: estas técnicas são para páginas <strong>suas</strong> ou com <strong>autorização</strong>. Testar site alheio sem permissão é crime. Aqui dentro, pode fuçar tudo — foi feito para isso.</p>
+
+<header class="cabecalho">
+  <a class="marca" href="#" id="marca" aria-label="Academia F12 — início">
+    <span class="marca-emblema" aria-hidden="true">&lt;/&gt;</span>
+    <span class="marca-texto">Academia <strong>F12</strong><small>devtools na prática</small></span>
+  </a>
+
+  <nav class="modos" id="modos" aria-label="Modos de treino"></nav>
+
+  <div class="placar" aria-label="Seu progresso">
+    <div class="placar-item"><strong id="pontos">0</strong><span>pontos</span></div>
+    <div class="placar-item"><strong id="feitas">0/10</strong><span>missões</span></div>
+    <button id="resetar" type="button" title="Apagar o progresso salvo neste navegador">Resetar</button>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="como">
-    <h2>Como funciona</h2>
-    <p>Abra esta página num computador, aperte <kbd>F12</kbd> e resolva as missões usando as abas do DevTools: <strong>Elements</strong>, <strong>Console</strong>, <strong>Network</strong> e <strong>Application</strong>. Cada missão tem dicas progressivas e, ao concluir, a explicação de defesa. Flags têm o formato <code>OKAMI{...}</code>.</p>
+<main class="palco">
+  <aside class="trilha" aria-label="Missões do modo">
+    <div class="trilha-cabeca">
+      <h2 id="modo-titulo">Modo</h2>
+      <p id="modo-descricao"></p>
+    </div>
+    <ol class="lista-missoes" id="lista-missoes"></ol>
+    <p class="etica">⚖️ Só em páginas <strong>suas</strong> ou com <strong>autorização</strong>. Aqui dentro, fuce tudo — foi feito para isso.</p>
+  </aside>
+
+  <section class="bancada-palco" aria-live="polite">
+    <article class="cartao" id="cartao"></article>
   </section>
-
-  <div id="missoes"></div>
-
-  <footer>
-    <p>Academia F12 — projeto de estudos de Victor Viana, feito para ensinar. Código aberto: leia, copie, adapte para a sua aula.</p>
-    <p class="fraco">Nenhum dado sai do seu navegador: o progresso fica no localStorage da sua máquina.</p>
-  </footer>
 </main>
 
-<script src="assets/app.js"></script>
+<footer class="status">
+  <span>Academia F12 · projeto de estudos de Victor Viana</span>
+  <span class="status-dica">Aperte <kbd>F12</kbd> e comece · progresso salvo só no seu navegador</span>
+</footer>
+
+<script type="module" src="assets/js/app.js"></script>
 </body>
 </html>

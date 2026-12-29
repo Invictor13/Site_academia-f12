@@ -7,7 +7,7 @@ Site-laboratório em português para **ensinar e aprender o F12 (DevTools)** na 
 ## Como usar para ensinar
 
 1. Abra o site num computador (o F12 pede teclado e tela grande).
-2. Aperte **F12** e resolva as missões usando as abas **Elements**, **Console**, **Network** e **Application**.
+2. Escolha um **modo** no cabeçalho (Roube a informação · Altere a página · Vire admin · Network · Console), aperte **F12** e resolva as missões usando as abas **Elements**, **Console**, **Network** e **Application**. A página é um aplicativo em tela cheia, sem rolagem — funciona igual no notebook e no celular.
 3. Cada missão tem enunciado curto, dicas que não entregam a resposta, e a lição de defesa no final.
 4. O progresso e os pontos ficam salvos no `localStorage` do navegador do aluno. Nada sai da máquina dele.
 
@@ -34,14 +34,30 @@ Estas técnicas são para páginas **suas** ou com **autorização expressa** do
 
 ## Estrutura
 
-Site estático puro, sem build e sem backend — funciona no GitHub Pages ou abrindo o `index.html`:
+Site estático puro, sem build e sem backend — funciona no GitHub Pages. Código **modular** (ES modules nativos), pensado para crescer missão a missão:
 
 ```
-index.html          página e missões (a flag da Missão 01 está num comentário dela 😉)
-assets/style.css    visual terminal/hacker
-assets/app.js       motor das missões, validações e plantas (cookie/localStorage)
-assets/dados.json   resposta que a Missão 08 lê na aba Network
+index.html                    casca da página (a flag da Missão 01 está num comentário dela 😉)
+assets/
+  dados.json                  resposta que a Missão 08 lê na aba Network
+  css/
+    base.css                  variáveis, reset e tipografia
+    layout.css                cabeçalho, palco em tela cheia (100dvh, sem scroll), mobile
+    componentes.css           itens de missão, cartão, bancada, botões
+  js/
+    app.js                    ponto de entrada: plantas (cookie/localStorage) + inicia a UI
+    modos.js                  categorias do cabeçalho (Roube a informação, Altere a página…)
+    estado.js                 progresso e pontos no localStorage
+    ui.js                     renderiza modos, trilha de missões e o cartão aberto
+    missoes/
+      registro.js             ordem da trilha (importe a missão nova aqui)
+      m01-comentario.js       uma missão por arquivo: enunciado, dicas, flag, defesa
+      m02-preco.js            …e `montar(raiz, concluir)` opcional, para missões
+      …                       que se completam sozinhas ao detectar a ação
+      m10-base64.js
 ```
+
+**Para adicionar uma missão:** copie um arquivo de `assets/js/missoes/` como molde, ajuste `modo` para um dos ids de `modos.js` e registre em `missoes/registro.js`. Para um modo novo, adicione uma entrada em `modos.js` — o cabeçalho se monta sozinho.
 
 A validação das flags acontece no cliente (site estático), com as respostas em Base64 só para não entregar num Ctrl+F — a própria Missão 10 explica por que isso não é segurança.
 
