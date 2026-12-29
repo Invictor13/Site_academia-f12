@@ -1,61 +1,69 @@
-// Ambientação visual da sala de vigilância: chuva de código Matrix
-// bem sutil + poeira flutuando na luz dos terminais. Só textura e luz,
-// nenhum texto decorativo. Leve: ~20 fps, pausa com a aba oculta e
-// respeita prefers-reduced-motion (quadro parado).
-let canvas = null, ctx = null, timer = null, colunas = [], poeira = [];
+// Ambientação: parede escura de terminal de vigilância — grade de
+// fósforo bem sutil, linhas de log desfocadas subindo devagar ao
+// fundo e uma faixa de scanline ambiente atravessando a sala.
+// Nada de estrela/poeira brilhando: o brilho é só das telas.
+// Leve: ~12 fps, pausa com a aba oculta, respeita reduced-motion.
+let canvas = null, ctx = null, timer = null, linhas = [], faixaY = 0;
 
-const GLIFOS = "01<>/\\{}[]#$%&*+=;:ﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾃﾏｹﾒｴｶｷﾑﾕﾗｾﾈｽﾀﾇﾍ";
 const reduzMovimento = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// fragmentos de log de terminal (textura, não leitura)
+const LOG = [
+  "GET /index.html 200", "dom: 1.284 nos", "cookie role=user",
+  "net: 12 req - 3 falhas", "console: 0 erros", "localStorage 4 chaves",
+  "fetch dados.json 200", "elements: inspecionando", "src trocado",
+  "disabled removido", "flag OKAMI{...}", "ch-03 sem sinal",
+  "sintonizando...", "application: cookies", "network: payload ok",
+  "sources: 6 arquivos", "performance: 60fps", "memory: estavel",
+];
 
 function dimensionar() {
   canvas.width = Math.floor(innerWidth / 2);
   canvas.height = Math.floor(innerHeight / 2);
-  const passo = 16;
-  colunas = Array.from({ length: Math.ceil(canvas.width / passo) }, (_, i) => ({
-    x: i * passo + 4,
+  const colunas = Math.max(2, Math.floor(canvas.width / 260));
+  linhas = Array.from({ length: 46 }, (_, i) => ({
+    col: i % colunas,
     y: Math.random() * canvas.height,
-    vel: 1.1 + Math.random() * 2.2,
-    glifo: GLIFOS[(Math.random() * GLIFOS.length) | 0],
+    vel: .12 + Math.random() * .22,
+    texto: LOG[(Math.random() * LOG.length) | 0],
+    alfa: .025 + Math.random() * .04,
   }));
-  poeira = Array.from({ length: 90 }, () => ({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    r: .35 + Math.random() * .95,
-    vx: (Math.random() - .5) * .12,
-    vy: -.04 - Math.random() * .14,
-    brilho: .08 + Math.random() * .34,
-    fase: Math.random() * Math.PI * 2,
-  }));
+  faixaY = Math.random() * canvas.height;
 }
 
 function quadro() {
   const { width: W, height: H } = canvas;
-  // véu escuro: apaga o rastro e mantém tudo em segundo plano
-  ctx.fillStyle = "rgba(7,14,26,.16)";
+  ctx.fillStyle = "#04080f";
   ctx.fillRect(0, 0, W, H);
 
-  ctx.font = "11px ui-monospace, Consolas, monospace";
-  for (const c of colunas) {
-    if (Math.random() < .12) c.glifo = GLIFOS[(Math.random() * GLIFOS.length) | 0];
-    ctx.fillStyle = Math.random() < .06 ? "rgba(150,240,220,.5)" : "rgba(64,190,170,.30)";
-    ctx.fillText(c.glifo, c.x, c.y);
-    c.y += c.vel;
-    if (c.y > H + 14) { c.y = -14; c.vel = 1.1 + Math.random() * 2.2; }
+  // grade de fósforo: pontos apagados de tela CRT desligada
+  ctx.fillStyle = "rgba(94,234,212,.045)";
+  for (let x = 12; x < W; x += 24)
+    for (let y = 12; y < H; y += 24) ctx.fillRect(x, y, 1.4, 1.4);
+
+  // linhas de log desfocadas subindo devagar (terminal ao fundo)
+  ctx.font = "8px ui-monospace, Consolas, monospace";
+  const larguraCol = W / Math.max(2, Math.floor(W / 260));
+  for (const l of linhas) {
+    ctx.fillStyle = `rgba(110,220,190,${l.alfa.toFixed(3)})`;
+    ctx.fillText(l.texto, 18 + l.col * larguraCol, l.y);
+    l.y -= l.vel;
+    if (l.y < -12) {
+      l.y = H + 12;
+      l.texto = LOG[(Math.random() * LOG.length) | 0];
+    }
   }
 
-  const t = Date.now() / 1400;
-  for (const p of poeira) {
-    p.x += p.vx + Math.sin(t + p.fase) * .05;
-    p.y += p.vy;
-    if (p.y < -3) { p.y = H + 3; p.x = Math.random() * W; }
-    if (p.x < -3) p.x = W + 3; else if (p.x > W + 3) p.x = -3;
-    const a = p.brilho * (.55 + .45 * Math.sin(t * 1.7 + p.fase));
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(205,228,255,${a.toFixed(3)})`;
-    ctx.fill();
-  }
+  // faixa de scanline ambiente atravessando a sala
+  const g = ctx.createLinearGradient(0, faixaY - 46, 0, faixaY + 46);
+  g.addColorStop(0, "rgba(94,234,212,0)");
+  g.addColorStop(.5, "rgba(94,234,212,.05)");
+  g.addColorStop(1, "rgba(94,234,212,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, faixaY - 46, W, 92);
+  faixaY += .55;
+  if (faixaY > H + 60) faixaY = -60;
 }
 
 export function ligarAmbiente(el) {
@@ -63,11 +71,9 @@ export function ligarAmbiente(el) {
   if (!el) return;
   canvas = el; ctx = canvas.getContext("2d");
   dimensionar();
-  ctx.fillStyle = "#070e1a";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
   quadro();
   if (!reduzMovimento()) {
-    timer = setInterval(() => { if (!document.hidden) quadro(); }, 50);
+    timer = setInterval(() => { if (!document.hidden) quadro(); }, 80);
   }
   addEventListener("resize", dimensionar);
 }

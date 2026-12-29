@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Academia F12 — aprenda DevTools na prática</title>
 <meta name="description" content="Guia prático em português, do básico ao avançado: como informações vazam pelo F12/DevTools e como se proteger, com sites espantalho para treinar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2308121e'/%3E%3Crect x='9' y='12' width='46' height='34' rx='5' fill='none' stroke='%235eead4' stroke-width='4'/%3E%3Cpath d='M24 24l-7 6 7 6M40 24l7 6-7 6' stroke='%235eead4' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='54' r='3.5' fill='%235eead4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/layout.css">
 <link rel="stylesheet" href="assets/css/componentes.css">
@@ -17,12 +18,14 @@
     <span class="marca-texto">Academia F12<small>devtools na prática</small></span>
   </a>
   <div class="placar">
+    <span class="relogio-osd" id="relogio" aria-hidden="true">--:--:--</span>
     <span><strong id="pontos">0</strong> <span class="rotulo">pontos</span></span>
     <span><strong id="feitas">0/10</strong> <span class="rotulo">canais</span></span>
     <button id="resetar" type="button">resetar</button>
   </div>
 </div></header>
 
+<div id="osd" aria-hidden="true"></div>
 <main id="app"></main>
 
 <footer class="rodape">Academia F12 · projeto de estudos de Victor Viana ·

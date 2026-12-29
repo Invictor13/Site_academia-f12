@@ -3,8 +3,8 @@
 
 body.vista-parede,body.vista-abertura{
   background:
-    radial-gradient(1100px 520px at 50% -8%, #1d3a5f 0%, transparent 60%),
-    linear-gradient(180deg,#0c1626 0%,#0a1220 55%,#081020 100%);
+    radial-gradient(900px 420px at 50% -10%, rgba(20,70,80,.35) 0%, transparent 60%),
+    linear-gradient(180deg,#060b14 0%,#04080f 55%,#03060c 100%);
   color:#dbe7f5;
 }
 body.vista-parede .rodape{border-top-color:#1c2f4a;color:#7d93b2}
@@ -30,9 +30,17 @@ body.vista-abertura .topo,body.vista-abertura .rodape{display:none}
   padding:clamp(26px,4.5vh,52px) clamp(16px,3vw,32px) 48px;
   min-height:calc(100dvh - 150px);display:flex;flex-direction:column;justify-content:center}
 .parede-topo{display:flex;align-items:center;gap:18px;margin-bottom:clamp(18px,3.5vh,34px)}
-.voltar-escuro{white-space:nowrap;background:none;border:1px solid #2a3f5c;border-radius:99px;
-  padding:8px 16px;color:#9fd8de;font-weight:600;transition:background var(--transicao),border-color var(--transicao)}
-.voltar-escuro:hover{background:#12263f;border-color:#3f6ea6}
+.tecla-canal{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+  font-family:var(--fonte-codigo);font-size:.8rem;font-weight:700;letter-spacing:.14em;
+  color:#b9f2e4;background:linear-gradient(180deg,#1b2c47,#0d1a2e);
+  border:1px solid #33507a;border-radius:9px;padding:9px 15px;
+  box-shadow:0 3px 0 #060d18,0 8px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform var(--transicao),box-shadow var(--transicao),border-color var(--transicao)}
+.tecla-canal .led-tecla{width:8px;height:8px;border-radius:50%;background:#5eead4;
+  box-shadow:0 0 9px rgba(94,234,212,.95)}
+.tecla-canal:hover{border-color:#4d84bd;transform:translateY(-1px);
+  box-shadow:0 4px 0 #060d18,0 12px 22px rgba(0,0,0,.5),0 0 18px rgba(94,234,212,.18),inset 0 1px 0 rgba(255,255,255,.16)}
+.tecla-canal:active{transform:translateY(2px);box-shadow:0 1px 0 #060d18,0 4px 10px rgba(0,0,0,.45)}
 .parede-modulo{font-family:var(--fonte-codigo);font-size:.78rem;font-weight:700;
   letter-spacing:.16em;color:#7fa8cf}
 
@@ -135,20 +143,18 @@ button.terminal:hover{transform:translateY(-4px);border-color:#3f6ea6;
 /* ---------- vista da aula ---------- */
 .aula-pagina{max-width:860px;margin:0 auto;
   padding:clamp(18px,3vw,34px) clamp(16px,3vw,32px) 56px;display:grid;gap:16px}
-.voltar{justify-self:start;background:none;border:1px solid var(--borda-forte);
-  border-radius:99px;padding:8px 16px;color:var(--floresta);font-weight:600;
-  transition:background var(--transicao)}
-.voltar:hover{background:var(--brotos)}
+.voltar{justify-self:start}
 .proximo-canal{display:none;margin-top:16px}
 .proximo-canal.visivel{display:inline-flex}
 
 /* ---------- ambientação: sala de vigilância (visual, sem texto) ---------- */
-#ambiente{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+#ambiente{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9;filter:blur(2.2px)}
 body.vista-parede .selecao,body.vista-parede .parede,body.vista-parede .rodape{position:relative;z-index:1}
 body.vista-parede::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
-    radial-gradient(900px 420px at 50% -6%,rgba(94,234,212,.13),transparent 62%),
-    radial-gradient(140% 110% at 50% 45%,transparent 52%,rgba(0,0,0,.62) 100%)}
+    repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 4px),
+    radial-gradient(800px 360px at 50% -6%,rgba(94,234,212,.07),transparent 62%),
+    radial-gradient(140% 110% at 50% 45%,transparent 46%,rgba(0,0,0,.78) 100%)}
 
 @media(max-width:640px){
   .terminal{padding:12px 12px 9px;border-radius:16px}
@@ -156,3 +162,25 @@ body.vista-parede::before{content:"";position:fixed;inset:0;z-index:0;pointer-ev
   .placar{gap:10px}
   .marca-texto{font-size:1.05rem}
 }
+
+/* ---------- OSD de TV antiga, relógio, cursor, hover-sinal ---------- */
+#osd{position:fixed;top:84px;right:22px;z-index:30;pointer-events:none;
+  font-family:var(--fonte-codigo);font-weight:700;letter-spacing:.22em;
+  font-size:clamp(1.1rem,2.6vw,1.7rem);color:#5eead4;opacity:0;
+  text-shadow:0 0 14px rgba(94,234,212,.75),2px 0 rgba(255,60,90,.35),-2px 0 rgba(60,160,255,.35)}
+#osd.visivel{animation:osd-some 1.9s ease-out forwards}
+@keyframes osd-some{0%{opacity:0;transform:translateX(6px)}10%{opacity:1;transform:none}
+  72%{opacity:1}100%{opacity:0}}
+.relogio-osd{font-family:var(--fonte-codigo);color:#5eead4;font-size:.85rem;
+  letter-spacing:.12em;text-shadow:0 0 9px rgba(94,234,212,.6)}
+.cursor-bloco{display:inline-block;width:.62em;height:1em;margin-left:.28em;
+  vertical-align:-.12em;background:#5eead4;box-shadow:0 0 10px rgba(94,234,212,.8);
+  animation:cursor-pisca 1.05s steps(1) infinite}
+@keyframes cursor-pisca{50%{opacity:0}}
+button.terminal:hover .tela{animation:sinal-hover .45s steps(2) 1}
+@keyframes sinal-hover{0%{filter:brightness(1.35)}35%{transform:translateX(1px)}
+  65%{filter:brightness(1.12);transform:translateX(-1px)}100%{filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  #osd.visivel,.cursor-bloco,button.terminal:hover .tela{animation:none}
+  #osd{opacity:0}}
+@media(max-width:640px){#osd{top:auto;bottom:20px;right:16px}.relogio-osd{display:none}}

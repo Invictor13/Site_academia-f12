@@ -13,8 +13,10 @@ de módulo**: cinco telas grandes e minimalistas, módulo futuro em chiado com
 o nome em sinal fraco. Escolhido o módulo, a **parede de terminais** dele:
 cada lição é uma TV/CMD grande, texto mínimo (canal + tema); lição futura é
 chiado puro, sem revelar o tema, e concluir uma lição **sintoniza** a
-próxima tela. Atrás, ambientação só visual: chuva de código sutil, poeira na
-luz, scanlines e glow verde/azul de terminal.
+próxima tela. Atrás, ambientação só visual: parede escura de terminal — grade de
+fósforo, log desfocado subindo, scanlines e glow contido. Trocar de
+tela mostra o OSD verde de TV antiga (AV1, MÓDULO 01, CH-01) e os
+botões de voltar são teclas de canal com LED.
 
 A academia é o guia: trilha de aulas com tutorial, dicas e validação de flag.
 Cada atividade abre um **site espantalho** em outra aba — uma página simulada
@@ -41,7 +43,7 @@ assets/css/                 base · layout · componentes · terminais (parede C
 assets/js/app.js            fluxo abertura → módulos → parede → aula
 assets/js/abertura.js       chiado em tela inteira sintonizando
 assets/js/chiado.js         estática de TV fora do ar (canvas leve)
-assets/js/ambiente.js       chuva Matrix sutil + poeira (só visual)
+assets/js/ambiente.js       parede escura de terminal (só visual)
 assets/js/modulos.js        módulos da trilha
 assets/js/registro.js       ordem das aulas
 assets/js/aulas/aNN.js      uma aula + atividade por arquivo

@@ -35,6 +35,12 @@ function renderPlacar() {
   $("#pontos").textContent = pontos();
   $("#feitas").textContent = `${feitas()}/${AULAS.length}`;
 }
+function mostrarOSD(texto) {
+  const osd = $("#osd"); if (!osd) return;
+  osd.textContent = texto;
+  osd.classList.remove("visivel"); void osd.offsetWidth;
+  osd.classList.add("visivel");
+}
 function vista(classe) {
   desligarChiado(); desligarAmbiente();
   document.body.className = classe;
@@ -92,6 +98,8 @@ function renderSelecao() {
   </section>`;
   ligarChiado(document.querySelectorAll("canvas.chiado"));
   ligarAmbiente($("#ambiente"));
+  mostrarOSD("AV1 · MÓDULOS");
+  document.title = "Academia F12 — módulos";
   document.querySelectorAll("[data-modulo]").forEach(b =>
     b.addEventListener("click", () =>
       renderModulo(MODULOS.find(m => m.id === b.dataset.modulo))));
@@ -133,8 +141,8 @@ function renderModulo(modulo) {
   <canvas id="ambiente" aria-hidden="true"></canvas>
   <section class="parede">
     <div class="parede-topo">
-      <button type="button" class="voltar-escuro" id="voltar-modulos">← módulos</button>
-      <span class="parede-modulo">MÓDULO ${numeroModulo(modulo)} · ${nomeModulo(modulo).toUpperCase()}</span>
+      <button type="button" class="tecla-canal" id="voltar-modulos" aria-label="Voltar à seleção de módulos"><span class="led-tecla" aria-hidden="true"></span>◀ CH − MÓDULOS</button>
+      <span class="parede-modulo">MÓDULO ${numeroModulo(modulo)} · ${nomeModulo(modulo).toUpperCase()}<span class="cursor-bloco" aria-hidden="true"></span></span>
     </div>
     <div class="grade-terminais" data-quantidade="${aulas.length}">
       ${aulas.map(terminalHTML).join("")}
@@ -142,6 +150,8 @@ function renderModulo(modulo) {
   </section>`;
   ligarChiado(document.querySelectorAll("canvas.chiado"));
   ligarAmbiente($("#ambiente"));
+  mostrarOSD("MÓDULO " + numeroModulo(modulo));
+  document.title = `Academia F12 — Módulo ${numeroModulo(modulo)}`;
   $("#voltar-modulos").addEventListener("click", renderSelecao);
   document.querySelectorAll("[data-aula]").forEach(b =>
     b.addEventListener("click", () =>
@@ -157,7 +167,7 @@ function renderAula(aula) {
   moduloAberto = modulo;
   $("#app").innerHTML = `
   <div class="aula-pagina">
-    <button type="button" class="voltar" id="voltar">← voltar ao módulo</button>
+    <button type="button" class="voltar tecla-canal" id="voltar" aria-label="Voltar à parede do módulo"><span class="led-tecla" aria-hidden="true"></span>◀ CH − MÓDULO ${numeroModulo(modulo)}</button>
     <article class="cartao">
       <p class="olho"><span class="etiqueta">${canal(aula)} · ${modulo.titulo}</span></p>
       <h1>${aula.titulo}</h1>
@@ -184,6 +194,8 @@ function renderAula(aula) {
     </article>
   </div>`;
   window.scrollTo(0, 0);
+  mostrarOSD(canal(aula));
+  document.title = `${canal(aula)} · ${aula.titulo} — Academia F12`;
 
   $("#voltar").addEventListener("click", () => renderModulo(modulo));
 
@@ -231,4 +243,9 @@ $("#resetar").addEventListener("click", () => {
   limpar(); progresso = {}; recemSintonizada = null; renderSelecao();
 });
 $(".marca").addEventListener("click", ev => { ev.preventDefault(); renderSelecao(); });
+// relógio OSD do cabeçalho
+const relogio = $("#relogio");
+const ticTac = () => { if (relogio) relogio.textContent =
+  new Date().toLocaleTimeString("pt-BR", { hour12: false }); };
+ticTac(); setInterval(ticTac, 1000);
 renderAbertura();
