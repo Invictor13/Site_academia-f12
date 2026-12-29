@@ -1,117 +1,163 @@
-// Academia F12 — parede de terminais: lição futura é chiado; concluir
-// uma lição sintoniza a próxima tela. A missão acontece no site
+// Academia F12 — fluxo: abertura (tela sintonizando) → seleção de
+// módulo → parede de terminais do módulo → aula. Lição futura é
+// chiado; concluir sintoniza a próxima. A missão acontece no site
 // espantalho (outra aba); aqui só se aprende, valida e sintoniza.
 import { MODULOS } from "./modulos.js";
 import { AULAS } from "./registro.js";
 import { carregar, salvar, limpar } from "./estado.js";
 import { ligarChiado, desligarChiado } from "./chiado.js";
 import { ligarAmbiente, desligarAmbiente } from "./ambiente.js";
+import { tocarAbertura } from "./abertura.js";
 
 let progresso = carregar();
 let recemSintonizada = null; // id da aula que acabou de sair do chiado
+let moduloAberto = null;
 
 const $ = s => document.querySelector(s);
 const feitas = () => AULAS.filter(a => progresso[a.id]).length;
 const pontos = () => AULAS.filter(a => progresso[a.id]).reduce((s, a) => s + a.pontos, 0);
 const atual = () => AULAS.find(a => !progresso[a.id]) || null;
 const canal = a => "CH-" + a.id.slice(1).padStart(2, "0");
-const moduloCurto = a =>
-  (MODULOS.find(m => m.id === a.modulo)?.titulo || "").split("·")[0].trim();
+const aulasDo = m => AULAS.filter(a => a.modulo === m.id);
+const nomeModulo = m => m.titulo.replace(/^Módulo \d+ · /, "");
+const numeroModulo = m => String(MODULOS.indexOf(m) + 1).padStart(2, "0");
 
 function estadoDe(aula) {
   if (progresso[aula.id]) return "concluida";
   if (atual()?.id === aula.id) return "atual";
   return "bloqueado";
 }
+// módulo acessível quando alguma lição dele já sintonizou
+const moduloLiberado = m => aulasDo(m).some(a => estadoDe(a) !== "bloqueado");
+const moduloFeito = m => aulasDo(m).every(a => progresso[a.id]);
 
 function renderPlacar() {
   $("#pontos").textContent = pontos();
   $("#feitas").textContent = `${feitas()}/${AULAS.length}`;
 }
+function vista(classe) {
+  desligarChiado(); desligarAmbiente();
+  document.body.className = classe;
+  renderPlacar();
+}
 
-/* ---------- parede de terminais ---------- */
+/* ---------- abertura: a tela inteira sintonizando ---------- */
+function renderAbertura() {
+  vista("vista-abertura");
+  $("#app").innerHTML = `
+  <div class="abertura" role="img" aria-label="Academia F12 sintonizando">
+    <canvas id="chiado-abertura" aria-hidden="true"></canvas>
+    <div class="abertura-marca" id="abertura-marca">
+      <span class="abertura-emblema" aria-hidden="true">&lt;/&gt;</span>
+      <span class="abertura-nome">Academia F12</span>
+    </div>
+  </div>`;
+  tocarAbertura($("#chiado-abertura"), $("#abertura-marca"), renderSelecao);
+}
+
+/* ---------- seleção de módulo: opções mínimas, telas grandes ---------- */
+function moduloHTML(m) {
+  const aulas = aulasDo(m);
+  const feitasM = aulas.filter(a => progresso[a.id]).length;
+  const liberado = moduloLiberado(m);
+  const feito = moduloFeito(m);
+  const estado = feito ? "concluida" : liberado ? "atual" : "bloqueado";
+  const conteudo = `
+    <span class="tela">
+      ${liberado ? "" : '<canvas class="chiado" width="112" height="84" aria-hidden="true"></canvas>'}
+      <span class="canal">MÓDULO ${numeroModulo(m)}</span>
+      ${feito ? '<span class="selo" aria-hidden="true">✓</span>' : ""}
+      <span class="conteudo-tela">
+        <span class="tema">${nomeModulo(m)}</span>
+        <span class="progresso" aria-hidden="true">${aulas.map(a =>
+          `<i class="${progresso[a.id] ? "on" : ""}"></i>`).join("")}</span>
+      </span>
+    </span>
+    <span class="base"><span class="led"></span></span>`;
+  if (!liberado) {
+    return `<div class="terminal modulo-tela bloqueado" role="img"
+      aria-label="Módulo ${numeroModulo(m)} ainda fora do ar">${conteudo}</div>`;
+  }
+  return `<button type="button" class="terminal modulo-tela ${estado}" data-modulo="${m.id}"
+    aria-label="Módulo ${numeroModulo(m)}: ${nomeModulo(m)}, ${feitasM} de ${aulas.length} lições concluídas">${conteudo}</button>`;
+}
+
+function renderSelecao() {
+  vista("vista-parede vista-selecao");
+  moduloAberto = null;
+  $("#app").innerHTML = `
+  <canvas id="ambiente" aria-hidden="true"></canvas>
+  <section class="selecao">
+    <div class="grade-modulos-tela">${MODULOS.map(moduloHTML).join("")}</div>
+  </section>`;
+  ligarChiado(document.querySelectorAll("canvas.chiado"));
+  ligarAmbiente($("#ambiente"));
+  document.querySelectorAll("[data-modulo]").forEach(b =>
+    b.addEventListener("click", () =>
+      renderModulo(MODULOS.find(m => m.id === b.dataset.modulo))));
+}
+
+/* ---------- parede do módulo: as telas são o destaque ---------- */
 function terminalHTML(aula) {
   const estado = estadoDe(aula);
   const sintonizando = aula.id === recemSintonizada ? " sintonizando" : "";
   if (estado === "bloqueado") {
     return `
     <div class="terminal bloqueado" role="img"
-         aria-label="${canal(aula)}: lição ainda fora do ar. Conclua a anterior para sintonizar.">
+         aria-label="${canal(aula)}: lição ainda fora do ar">
       <div class="tela">
         <canvas class="chiado" width="112" height="84" aria-hidden="true"></canvas>
         <span class="canal">${canal(aula)}</span>
-        <span class="estado">fora do ar</span>
-        <span class="sem-sinal">SEM SINAL</span>
       </div>
-      <div class="base"><span class="led"></span>terminal ${aula.id.slice(1)}
-        <span class="pontos">${aula.pontos} pts</span></div>
+      <div class="base"><span class="led"></span></div>
     </div>`;
   }
-  const rotulo = estado === "concluida" ? "✓ sinal limpo" : "● no ar";
-  const acao = estado === "concluida" ? "rever a aula →" : "abrir a aula →";
   return `
   <button type="button" class="terminal ${estado}${sintonizando}" data-aula="${aula.id}"
           aria-label="${canal(aula)}: ${aula.titulo} (${estado === "concluida" ? "concluída" : "lição atual"})">
     <span class="tela">
       ${sintonizando ? '<canvas class="chiado" width="112" height="84" aria-hidden="true"></canvas>' : ""}
       <span class="canal">${canal(aula)}</span>
-      <span class="estado">${rotulo}</span>
-      <span class="conteudo-tela">
-        <span class="modulo">${moduloCurto(aula)}</span>
-        <span class="tema">${aula.titulo}</span>
-        <span class="acao">${acao}</span>
-      </span>
+      ${estado === "concluida" ? '<span class="selo" aria-hidden="true">✓</span>' : '<span class="selo no-ar" aria-hidden="true">●</span>'}
+      <span class="conteudo-tela"><span class="tema">${aula.titulo}</span></span>
     </span>
-    <span class="base"><span class="led"></span>terminal ${aula.id.slice(1)}
-      <span class="pontos">${aula.pontos} pts</span></span>
+    <span class="base"><span class="led"></span></span>
   </button>`;
 }
 
-function renderParede() {
-  document.body.className = "vista-parede";
-  const resta = AULAS.length - feitas();
+function renderModulo(modulo) {
+  vista("vista-parede vista-modulo");
+  moduloAberto = modulo;
+  const aulas = aulasDo(modulo);
   $("#app").innerHTML = `
   <canvas id="ambiente" aria-hidden="true"></canvas>
   <section class="parede">
-    <div class="parede-cabeca">
-      <div>
-        <h1>Parede de canais</h1>
-        <p>Cada terminal é uma lição. As telas em chiado ainda estão fora do ar —
-           conclua a lição no ar e a próxima sintoniza, revelando o tema.</p>
-      </div>
-      <span class="sinal">${resta === 0 ? "todos os canais no ar ✓" : `${feitas()} de ${AULAS.length} canais sintonizados`}</span>
+    <div class="parede-topo">
+      <button type="button" class="voltar-escuro" id="voltar-modulos">← módulos</button>
+      <span class="parede-modulo">MÓDULO ${numeroModulo(modulo)} · ${nomeModulo(modulo).toUpperCase()}</span>
     </div>
-    <div class="grade-terminais">${MODULOS.map(m => `
-      <section class="bloco-modulo">
-        <h2 class="bloco-modulo-titulo">${m.titulo}</h2>
-        <div class="bloco-modulo-grade">
-          ${AULAS.filter(a => a.modulo === m.id).map(terminalHTML).join("")}
-        </div>
-      </section>`).join("")}</div>
+    <div class="grade-terminais" data-quantidade="${aulas.length}">
+      ${aulas.map(terminalHTML).join("")}
+    </div>
   </section>`;
-
   ligarChiado(document.querySelectorAll("canvas.chiado"));
   ligarAmbiente($("#ambiente"));
+  $("#voltar-modulos").addEventListener("click", renderSelecao);
   document.querySelectorAll("[data-aula]").forEach(b =>
     b.addEventListener("click", () =>
       renderAula(AULAS.find(a => a.id === b.dataset.aula))));
-  if (recemSintonizada) {
-    const alvo = document.querySelector(`[data-aula="${recemSintonizada}"]`);
-    alvo?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    recemSintonizada = null;
-  }
-  renderPlacar();
+  recemSintonizada = null;
 }
 
 /* ---------- vista da aula ---------- */
 function renderAula(aula) {
-  desligarChiado(); desligarAmbiente();
-  document.body.className = "vista-aula";
+  vista("vista-aula");
   const feita = !!progresso[aula.id];
   const modulo = MODULOS.find(m => m.id === aula.modulo);
+  moduloAberto = modulo;
   $("#app").innerHTML = `
   <div class="aula-pagina">
-    <button type="button" class="voltar" id="voltar">← voltar à parede de canais</button>
+    <button type="button" class="voltar" id="voltar">← voltar ao módulo</button>
     <article class="cartao">
       <p class="olho"><span class="etiqueta">${canal(aula)} · ${modulo.titulo}</span></p>
       <h1>${aula.titulo}</h1>
@@ -138,9 +184,8 @@ function renderAula(aula) {
     </article>
   </div>`;
   window.scrollTo(0, 0);
-  renderPlacar();
 
-  $("#voltar").addEventListener("click", renderParede);
+  $("#voltar").addEventListener("click", () => renderModulo(modulo));
 
   let dicasMostradas = 0;
   $("#btn-dica").addEventListener("click", () => {
@@ -167,11 +212,12 @@ function renderAula(aula) {
       const btn = $("#proximo-canal");
       btn.textContent = proxima
         ? `📺 Sintonizar o próximo canal: ${canal(proxima)}`
-        : "📺 Voltar à parede — todos os canais no ar";
+        : "📺 Voltar — todos os canais no ar";
       btn.classList.add("visivel");
       btn.onclick = () => {
         if (primeiraVez && proxima) recemSintonizada = proxima.id;
-        renderParede();
+        // próxima pode estar em outro módulo: abre a parede dele
+        renderModulo(proxima ? MODULOS.find(m => m.id === proxima.modulo) : modulo);
       };
       btn.focus();
     } else {
@@ -182,6 +228,7 @@ function renderAula(aula) {
 }
 
 $("#resetar").addEventListener("click", () => {
-  limpar(); progresso = {}; recemSintonizada = null; renderParede();
+  limpar(); progresso = {}; recemSintonizada = null; renderSelecao();
 });
-renderParede();
+$(".marca").addEventListener("click", ev => { ev.preventDefault(); renderSelecao(); });
+renderAbertura();

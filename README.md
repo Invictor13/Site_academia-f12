@@ -7,12 +7,14 @@ como informações vazam pelo navegador — e como se proteger.
 
 ## Como funciona
 
-A academia é uma **parede de terminais** (sala de vigilância): cada lição é
-uma TV/CMD. Lição futura aparece em **chiado**, fora do ar, sem revelar o
-tema; concluir uma lição **sintoniza** a próxima tela, que passa a mostrar o
-nome do tema. No celular, a parede se organiza em blocos por módulo, cada um
-com seus terminais. Atrás, ambientação só visual: chuva de código sutil,
-poeira na luz, scanlines e glow verde/azul de terminal.
+Ao abrir, a tela inteira **sintoniza**: chiado de TV fora do ar que vai se
+resolvendo até revelar a marca (clique ou tecla pula). Depois, a **seleção
+de módulo**: cinco telas grandes e minimalistas, módulo futuro em chiado com
+o nome em sinal fraco. Escolhido o módulo, a **parede de terminais** dele:
+cada lição é uma TV/CMD grande, texto mínimo (canal + tema); lição futura é
+chiado puro, sem revelar o tema, e concluir uma lição **sintoniza** a
+próxima tela. Atrás, ambientação só visual: chuva de código sutil, poeira na
+luz, scanlines e glow verde/azul de terminal.
 
 A academia é o guia: trilha de aulas com tutorial, dicas e validação de flag.
 Cada atividade abre um **site espantalho** em outra aba — uma página simulada
@@ -36,7 +38,8 @@ Cada atividade abre um **site espantalho** em outra aba — uma página simulada
 index.html                  academia (guia + validação)
 alvo/*.html                 sites espantalho, um por atividade
 assets/css/                 base · layout · componentes · terminais (parede CRT)
-assets/js/app.js            orquestra parede de canais + aula + validação
+assets/js/app.js            fluxo abertura → módulos → parede → aula
+assets/js/abertura.js       chiado em tela inteira sintonizando
 assets/js/chiado.js         estática de TV fora do ar (canvas leve)
 assets/js/ambiente.js       chuva Matrix sutil + poeira (só visual)
 assets/js/modulos.js        módulos da trilha

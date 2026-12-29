@@ -1,93 +1,126 @@
-/* Parede de terminais — TVs CRT/CMD com chiado nas lições futuras.
-   Academia limpa (Desk Admin), terminais com personalidade. */
+/* Academia F12 — sala de vigilância: abertura sintonizando, seleção
+   de módulo e parede de terminais. As telas são o destaque; texto mínimo. */
 
-body.vista-parede{
+body.vista-parede,body.vista-abertura{
   background:
     radial-gradient(1100px 520px at 50% -8%, #1d3a5f 0%, transparent 60%),
     linear-gradient(180deg,#0c1626 0%,#0a1220 55%,#081020 100%);
   color:#dbe7f5;
 }
 body.vista-parede .rodape{border-top-color:#1c2f4a;color:#7d93b2}
+body.vista-abertura .topo,body.vista-abertura .rodape{display:none}
 
-.parede{max-width:1240px;margin:0 auto;
-  padding:clamp(20px,3.4vw,40px) clamp(16px,3vw,32px) 44px}
-.parede-cabeca{display:flex;flex-wrap:wrap;align-items:end;gap:8px 22px;margin-bottom:22px}
-.parede-cabeca h1{color:#fff;font-size:clamp(1.6rem,3vw,2.3rem)}
-.parede-cabeca p{color:#93a9c6;max-width:560px;font-size:.98rem}
-.parede-cabeca .sinal{margin-left:auto;font-family:var(--fonte-codigo);
-  font-size:.8rem;color:#62c4cc;letter-spacing:.08em;text-transform:uppercase;
-  border:1px solid #24405f;border-radius:99px;padding:6px 13px;background:#0e1d33}
+/* ---------- abertura: chiado em tela inteira ---------- */
+.abertura{position:fixed;inset:0;overflow:hidden;background:#070e1a}
+#chiado-abertura{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.abertura::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px),
+    radial-gradient(120% 95% at 50% 45%,transparent 50%,rgba(0,0,0,.65) 100%)}
+.abertura-marca{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:16px;opacity:0;z-index:1}
+.abertura-emblema{display:grid;place-items:center;width:76px;height:76px;border-radius:18px;
+  background:#1369bc;color:#fff;font-family:var(--fonte-codigo);font-size:1.5rem;font-weight:700;
+  box-shadow:0 0 44px rgba(43,130,213,.55)}
+.abertura-nome{font-family:var(--fonte-editorial);font-size:clamp(2rem,6vw,3.4rem);
+  font-weight:700;letter-spacing:-.03em;color:#fff;text-shadow:0 0 30px rgba(94,234,212,.45)}
 
-.grade-terminais{display:grid;gap:clamp(14px,2vw,22px);
-  grid-template-columns:repeat(5,minmax(0,1fr))}
-@media(max-width:1080px){.grade-terminais{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:640px){.grade-terminais{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+/* ---------- seleção de módulo / parede ---------- */
+.selecao,.parede{max-width:1240px;margin:0 auto;
+  padding:clamp(26px,4.5vh,52px) clamp(16px,3vw,32px) 48px;
+  min-height:calc(100dvh - 150px);display:flex;flex-direction:column;justify-content:center}
+.parede-topo{display:flex;align-items:center;gap:18px;margin-bottom:clamp(18px,3.5vh,34px)}
+.voltar-escuro{white-space:nowrap;background:none;border:1px solid #2a3f5c;border-radius:99px;
+  padding:8px 16px;color:#9fd8de;font-weight:600;transition:background var(--transicao),border-color var(--transicao)}
+.voltar-escuro:hover{background:#12263f;border-color:#3f6ea6}
+.parede-modulo{font-family:var(--fonte-codigo);font-size:.78rem;font-weight:700;
+  letter-spacing:.16em;color:#7fa8cf}
 
-/* ---- o aparelho ---- */
-.terminal{position:relative;text-align:left;border:1px solid #2a3f5c;border-radius:16px;
-  padding:12px 12px 10px;cursor:pointer;color:#dbe7f5;
+.grade-modulos-tela{display:grid;gap:clamp(16px,2.4vw,28px);
+  grid-template-columns:repeat(6,minmax(0,1fr))}
+.grade-modulos-tela .modulo-tela{grid-column:span 2}
+.grade-modulos-tela .modulo-tela:nth-child(4){grid-column:2/4}
+.grade-modulos-tela .modulo-tela:nth-child(5){grid-column:4/6}
+@media(max-width:900px){.grade-modulos-tela{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grade-modulos-tela .modulo-tela,
+  .grade-modulos-tela .modulo-tela:nth-child(4),
+  .grade-modulos-tela .modulo-tela:nth-child(5){grid-column:auto}
+  .grade-modulos-tela .modulo-tela:nth-child(5){grid-column:1/3;justify-self:center;width:min(100%,420px)}}
+
+.grade-terminais{display:grid;gap:clamp(18px,2.6vw,32px);align-items:center;
+  grid-template-columns:repeat(3,minmax(0,1fr))}
+.grade-terminais[data-quantidade="1"]{grid-template-columns:minmax(0,660px);justify-content:center}
+.grade-terminais[data-quantidade="2"]{grid-template-columns:repeat(2,minmax(0,520px));justify-content:center}
+@media(max-width:760px){
+  .grade-terminais,.grade-terminais[data-quantidade="2"]{grid-template-columns:1fr}
+  .grade-terminais[data-quantidade="1"]{grid-template-columns:1fr}
+  .grade-modulos-tela{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .grade-modulos-tela .modulo-tela:nth-child(5){grid-column:1/3;justify-self:center;width:calc(50% - 6px)}
+  .grade-modulos-tela .terminal .tema{font-size:1.02rem}
+  .grade-modulos-tela .terminal .conteudo-tela{padding:14px}
+  .grade-modulos-tela .terminal .progresso i{width:18px}
+  .selecao,.parede{justify-content:flex-start;padding-top:22px}
+}
+
+/* ---------- o aparelho: tela grande, texto mínimo ---------- */
+.terminal{position:relative;text-align:left;border:1px solid #2a3f5c;border-radius:20px;
+  padding:16px 16px 12px;cursor:pointer;color:#dbe7f5;width:100%;
   background:linear-gradient(165deg,#1a2c47 0%,#101b2d 55%,#0c1626 100%);
-  box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09);
+  box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 26px rgba(38,120,160,.13),
+    inset 0 1px 0 rgba(255,255,255,.09);
   transition:transform var(--transicao),border-color var(--transicao),box-shadow var(--transicao)}
-button.terminal:hover{transform:translateY(-3px);border-color:#3f6ea6;
-  box-shadow:0 20px 42px rgba(0,0,0,.5),0 0 0 1px rgba(98,196,204,.25),inset 0 1px 0 rgba(255,255,255,.1)}
-.terminal.bloqueado{cursor:not-allowed}
-.terminal .tela{display:block;position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;
+button.terminal:hover{transform:translateY(-4px);border-color:#3f6ea6;
+  box-shadow:0 26px 54px rgba(0,0,0,.55),0 0 0 1px rgba(98,196,204,.28),inset 0 1px 0 rgba(255,255,255,.1)}
+.terminal.bloqueado{cursor:default}
+.terminal .tela{display:block;position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;
   background:#050b14;border:1px solid #000;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 0 34px rgba(0,0,0,.75)}
-.terminal .tela::after{content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 0 44px rgba(0,0,0,.78)}
+.terminal .tela::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
   background:
     repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),
     radial-gradient(120% 90% at 50% 42%,transparent 55%,rgba(0,0,0,.5) 100%)}
 .terminal canvas.chiado{position:absolute;inset:0;width:100%;height:100%;
   image-rendering:pixelated;opacity:.92}
-.terminal .conteudo-tela{position:absolute;inset:0;display:flex;flex-direction:column;
-  justify-content:flex-end;gap:5px;padding:13px 14px}
-.terminal .canal{position:absolute;top:10px;left:13px;font-family:var(--fonte-codigo);
-  font-size:.72rem;font-weight:700;letter-spacing:.14em;color:#9fd8de;
-  text-shadow:0 0 8px rgba(98,196,204,.65)}
-.terminal .estado{position:absolute;top:10px;right:13px;font-family:var(--fonte-codigo);
-  font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.terminal .modulo{font-size:.68rem;font-weight:700;letter-spacing:.09em;
-  text-transform:uppercase;color:#7fa8cf}
-.terminal .tema{font-size:1.02rem;font-weight:700;line-height:1.25;color:#f2f8ff;
-  text-shadow:0 1px 10px rgba(0,0,0,.6)}
-.terminal .acao{font-family:var(--fonte-codigo);font-size:.74rem;color:#62c4cc}
+.terminal .conteudo-tela{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
+  justify-content:flex-end;gap:12px;padding:clamp(16px,2.4vw,26px)}
+.terminal .canal{position:absolute;top:14px;left:16px;z-index:2;font-family:var(--fonte-codigo);
+  font-size:.8rem;font-weight:700;letter-spacing:.16em;color:#9fd8de;
+  text-shadow:0 0 9px rgba(98,196,204,.65)}
+.terminal .selo{position:absolute;top:12px;right:16px;z-index:2;font-size:1rem;font-weight:700;color:#8fd0ff;
+  text-shadow:0 0 10px rgba(98,196,204,.8)}
+.terminal .selo.no-ar{color:#5eead4;font-size:.8rem;animation:piscar 1.6s ease-in-out infinite}
+@keyframes piscar{50%{opacity:.4}}
+.terminal .tema{font-size:clamp(1.25rem,2.2vw,1.7rem);font-weight:700;line-height:1.2;color:#f2f8ff;
+  text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.terminal .progresso{display:flex;gap:7px}
+.terminal .progresso i{width:26px;height:4px;border-radius:99px;background:#24405f}
+.terminal .progresso i.on{background:#5eead4;box-shadow:0 0 8px rgba(94,234,212,.8)}
 
-/* atual: fósforo aceso, convidando */
-.terminal.atual{border-color:#2f7d8c}
+/* atual / liberado: fósforo aceso */
+.terminal.atual{border-color:#2f7d8c;
+  box-shadow:0 20px 48px rgba(0,0,0,.55),0 0 38px rgba(94,234,212,.22),inset 0 1px 0 rgba(255,255,255,.1)}
 .terminal.atual .tela{background:
   radial-gradient(120% 100% at 50% 0%,#123a4a 0%,#081c2a 58%,#04121e 100%)}
-.terminal.atual .estado{color:#5eead4;text-shadow:0 0 10px rgba(94,234,212,.8);
-  animation:piscar 1.6s ease-in-out infinite}
-@keyframes piscar{50%{opacity:.45}}
-
 /* concluída: sinal limpo, calmo */
 .terminal.concluida .tela{background:
   radial-gradient(120% 100% at 50% 0%,#173a63 0%,#0d2442 58%,#081830 100%)}
-.terminal.concluida .estado{color:#8fd0ff}
 .terminal.concluida .tema{color:#cfe6ff}
-.terminal.concluida .acao{color:#8fd0ff}
+/* bloqueada: só chiado e canal; módulo futuro com nome em sinal fraco */
+.terminal.bloqueado .canal{background:rgba(4,10,20,.72);border-radius:5px;padding:2px 8px}
+.terminal.modulo-tela.bloqueado .conteudo-tela{
+  background:linear-gradient(180deg,transparent 38%,rgba(4,10,20,.82) 78%)}
+.terminal.modulo-tela.bloqueado .tema{opacity:.62;filter:blur(.4px)}
+.terminal.modulo-tela.bloqueado .progresso{opacity:.65}
 
-/* bloqueada: só chiado e canal */
-.terminal.bloqueado .estado{color:#e8eef7;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-.terminal.bloqueado .sem-sinal{position:absolute;inset:auto 0 12px;text-align:center;
-  font-family:var(--fonte-codigo);font-size:.72rem;font-weight:700;letter-spacing:.3em;
-  color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.9)}
-
-/* base do aparelho: LED + nome */
-.terminal .base{display:flex;align-items:center;gap:8px;padding:9px 3px 1px;
-  font-family:var(--fonte-codigo);font-size:.7rem;letter-spacing:.1em;
-  text-transform:uppercase;color:#7d93b2}
-.terminal .led{width:8px;height:8px;border-radius:50%;background:#3a4d68;flex:none}
-.terminal.atual .led{background:#5eead4;box-shadow:0 0 9px rgba(94,234,212,.9)}
-.terminal.concluida .led{background:#62c4cc;box-shadow:0 0 7px rgba(98,196,204,.7)}
-.terminal .base .pontos{margin-left:auto;color:#5f7896}
+/* base do aparelho: só o LED */
+.terminal .base{display:flex;align-items:center;padding:11px 4px 2px}
+.terminal .led{width:9px;height:9px;border-radius:50%;background:#3a4d68}
+.terminal.atual .led{background:#5eead4;box-shadow:0 0 10px rgba(94,234,212,.95)}
+.terminal.concluida .led{background:#62c4cc;box-shadow:0 0 8px rgba(98,196,204,.75)}
 
 /* sintonia: chiado some e o tema aparece */
 .terminal.sintonizando .tela{animation:sintonizar 1.5s ease-out}
-.terminal.sintonizando canvas.chiado{position:absolute;inset:0;width:100%;height:100%;
-  image-rendering:pixelated;animation:chiado-some 1.5s ease-out forwards}
+.terminal.sintonizando canvas.chiado{animation:chiado-some 1.5s ease-out forwards}
 @keyframes chiado-some{0%{opacity:.95}55%{opacity:.55}100%{opacity:0}}
 @keyframes sintonizar{
   0%{filter:brightness(2.4) contrast(1.6);transform:translateX(-2px)}
@@ -95,11 +128,11 @@ button.terminal:hover{transform:translateY(-3px);border-color:#3f6ea6;
   40%{filter:brightness(1.5)}100%{filter:none;transform:none}}
 @media(prefers-reduced-motion:reduce){
   .terminal.sintonizando .tela,.terminal.sintonizando canvas.chiado,
-  .terminal.atual .estado{animation:none}
+  .terminal .selo.no-ar{animation:none}
   .terminal.sintonizando canvas.chiado{opacity:0}
 }
 
-/* ---- vista da aula ---- */
+/* ---------- vista da aula ---------- */
 .aula-pagina{max-width:860px;margin:0 auto;
   padding:clamp(18px,3vw,34px) clamp(16px,3vw,32px) 56px;display:grid;gap:16px}
 .voltar{justify-self:start;background:none;border:1px solid var(--borda-forte);
@@ -109,52 +142,17 @@ button.terminal:hover{transform:translateY(-3px);border-color:#3f6ea6;
 .proximo-canal{display:none;margin-top:16px}
 .proximo-canal.visivel{display:inline-flex}
 
-/* ---- ambientação: sala de vigilância (visual, sem texto) ---- */
+/* ---------- ambientação: sala de vigilância (visual, sem texto) ---------- */
 #ambiente{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
-body.vista-parede .parede,body.vista-parede .rodape{position:relative;z-index:1}
+body.vista-parede .selecao,body.vista-parede .parede,body.vista-parede .rodape{position:relative;z-index:1}
 body.vista-parede::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
     radial-gradient(900px 420px at 50% -6%,rgba(94,234,212,.13),transparent 62%),
     radial-gradient(140% 110% at 50% 45%,transparent 52%,rgba(0,0,0,.62) 100%)}
-.terminal{box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 22px rgba(38,120,160,.12),
-  inset 0 1px 0 rgba(255,255,255,.09)}
-.terminal.atual{box-shadow:0 16px 38px rgba(0,0,0,.55),0 0 30px rgba(94,234,212,.22),
-  inset 0 1px 0 rgba(255,255,255,.1)}
 
-/* rótulos legíveis sobre o chiado */
-.terminal.bloqueado .canal,.terminal.bloqueado .estado,.terminal.bloqueado .sem-sinal{
-  background:rgba(4,10,20,.72);border-radius:5px;padding:2px 7px}
-.terminal.bloqueado .sem-sinal{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
-
-/* conteúdo da tela nunca sobe por cima de canal/estado */
-.terminal .conteudo-tela{padding-top:36px}
-.terminal .base{flex-wrap:nowrap;white-space:nowrap}
-
-/* ---- módulos: no desktop a parede é uma grade só ---- */
-.bloco-modulo,.bloco-modulo-grade{display:contents}
-.bloco-modulo-titulo{display:none}
-
-/* ---- celular: navegação por blocos de módulo ---- */
 @media(max-width:640px){
-  .parede{padding-top:18px}
-  .parede-cabeca{margin-bottom:16px}
-  .parede-cabeca .sinal{margin-left:0}
-  .grade-terminais{display:block}
-  .bloco-modulo{display:block;margin-bottom:26px}
-  .bloco-modulo-titulo{display:flex;align-items:center;gap:10px;
-    font-size:.8rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
-    color:#9fd8de;margin-bottom:12px}
-  .bloco-modulo-titulo::after{content:"";flex:1;height:1px;
-    background:linear-gradient(90deg,#24405f,transparent)}
-  .bloco-modulo-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .terminal{padding:9px 9px 8px;border-radius:13px}
-  .terminal .conteudo-tela{padding:32px 10px 10px;gap:3px}
-  .terminal .tema{font-size:.86rem}
-  .terminal .modulo{display:none}
-  .terminal .acao{font-size:.68rem}
-  .terminal .canal{top:8px;left:9px;font-size:.66rem}
-  .terminal .estado{top:8px;right:9px;font-size:.58rem}
-  .terminal .base{font-size:.62rem;gap:6px}
+  .terminal{padding:12px 12px 9px;border-radius:16px}
+  .terminal .tema{font-size:1.3rem}
   .placar{gap:10px}
   .marca-texto{font-size:1.05rem}
 }
