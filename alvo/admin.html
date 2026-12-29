@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intranet — área restrita</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:#222}
+header{background:#0f172a;color:#e2e8f0;padding:18px 24px}main{max-width:640px;margin:0 auto;padding:36px 24px}button{background:#0f172a;color:#fff;border:none;padding:12px 20px;border-radius:9px}.flag{background:#ecfdf5;border:1px solid #6ee7b7;padding:14px 18px;border-radius:10px;font-family:monospace}
+.espantalho{position:fixed;right:10px;bottom:10px;background:#18392d;color:#faf9f4;
+  font-size:.72rem;padding:5px 11px;border-radius:99px;opacity:.85}
+</style></head><body>
+<header><strong>Intranet</strong> · área restrita</header>
+<main><h1>Painel administrativo</h1>
+<p id="status">Verificando seu acesso…</p>
+<button id="verificar">Verificar meu acesso</button>
+<p id="revelacao" hidden class="flag"></p></main>
+<div class="espantalho">site espantalho · laboratório Academia F12</div>
+<script>
+if(!document.cookie.includes('role=')) document.cookie='role=user; path=/';
+function verificar(){
+  const admin=document.cookie.split(';').some(c=>c.trim()==='role=admin');
+  const s=document.getElementById('status'), r=document.getElementById('revelacao');
+  if(admin){ s.textContent='Bem-vindo, administrador.'; r.hidden=false;
+    r.textContent='Acesso total liberado pelo cookie. Flag: OKAMI{nunca_confie_no_cliente}';
+  } else { s.textContent='Acesso negado: você é usuário comum (role=user).'; r.hidden=true; }
+}
+document.getElementById('verificar').addEventListener('click',verificar); verificar();
+</script>
+</body></html>

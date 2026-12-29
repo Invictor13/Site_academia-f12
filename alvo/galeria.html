@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Foto Arte — portfólio</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:#222}
+header{padding:22px 24px;border-bottom:1px solid #e5e7eb}main{max-width:760px;margin:0 auto;padding:32px 24px;text-align:center}img{max-width:100%;border-radius:14px}.flag{background:#ecfdf5;border:1px solid #6ee7b7;padding:14px 18px;border-radius:10px;font-family:monospace}
+.espantalho{position:fixed;right:10px;bottom:10px;background:#18392d;color:#faf9f4;
+  font-size:.72rem;padding:5px 11px;border-radius:99px;opacity:.85}
+</style></head><body>
+<header><strong>📷 Studio Foto Arte</strong></header>
+<main><h1>Foto em destaque da semana</h1>
+<img id="foto" src="https://picsum.photos/seed/errada/720/420" alt="Foto em destaque">
+<p>Curadoria do estúdio — troque pela sua favorita se não gostar. 😉</p>
+<p id="revelacao" hidden class="flag"></p></main>
+<div class="espantalho">site espantalho · laboratório Academia F12</div>
+<script>
+const foto=document.getElementById('foto'), original=foto.src;
+new MutationObserver(()=>{ if(foto.src!==original){
+  const r=document.getElementById('revelacao'); r.hidden=false;
+  r.textContent='Foto trocada pelo src! Print de tela não prova nada. Flag: OKAMI{src_trocado_foto_trocada}';
+}}).observe(foto,{attributes:true,attributeFilter:['src']});
+</script>
+</body></html>

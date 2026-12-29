@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clima & Maré — Angra dos Reis</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:#222}
+header{background:#075985;color:#fff;padding:18px 24px}main{max-width:640px;margin:0 auto;padding:36px 24px}button{background:#0284c7;color:#fff;border:none;padding:12px 20px;border-radius:9px;margin-right:10px}
+.espantalho{position:fixed;right:10px;bottom:10px;background:#18392d;color:#faf9f4;
+  font-size:.72rem;padding:5px 11px;border-radius:99px;opacity:.85}
+</style></head><body>
+<header><strong>🌊 Clima &amp; Maré</strong> · Angra dos Reis</header>
+<main><h1>Previsão de hoje</h1>
+<p id="resultado">Clique para atualizar a previsão.</p>
+<button id="buscar">Atualizar previsão</button>
+<button id="quebrar">Ver maré de amanhã</button></main>
+<div class="espantalho">site espantalho · laboratório Academia F12</div>
+<script>
+document.getElementById('buscar').addEventListener('click',async()=>{
+  const r=await fetch('../assets/dados.json'); const d=await r.json();
+  document.getElementById('resultado').textContent='Ensolarado, 31°C, maré baixa às 14h20. (O resto da resposta, só a Network viu.)';
+});
+document.getElementById('quebrar').addEventListener('click',async()=>{
+  const r=await fetch('../assets/mare-amanha.json');
+  document.getElementById('resultado').textContent='Ops, não conseguimos buscar a maré de amanhã. Veja o status na Network.';
+});
+</script>
+</body></html>

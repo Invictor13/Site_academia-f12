@@ -2,57 +2,33 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Academia F12 — aprenda DevTools na prática</title>
-<meta name="description" content="Site-laboratório em português para ensinar e aprender F12/DevTools: DOM, Network, cookies, Console e como informações vazam — e como se defender.">
+<meta name="description" content="Guia prático em português, do básico ao avançado: como informações vazam pelo F12/DevTools e como se proteger, com sites espantalho para treinar.">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/layout.css">
 <link rel="stylesheet" href="assets/css/componentes.css">
 </head>
 <body>
-<!-- ============================================================
-     Bem-vindo(a) ao código-fonte da Academia F12!
-     Você acabou de fazer exatamente o que a Missão 01 pede.
-     Desenvolvedores esquecem coisas em comentários HTML...
-     e comentários viajam para todo visitante da página.
-     Sua primeira flag: OKAMI{comentario_nao_e_esconderijo}
-     Cole ela no campo da Missão 01. Bom treino!
-     ============================================================ -->
-
-<header class="cabecalho">
-  <a class="marca" href="#" id="marca" aria-label="Academia F12 — início">
+<header class="topo"><div class="topo-interno">
+  <a class="marca" href="./" aria-label="Academia F12 — início">
     <span class="marca-emblema" aria-hidden="true">&lt;/&gt;</span>
-    <span class="marca-texto">Academia <strong>F12</strong><small>devtools na prática</small></span>
+    <span class="marca-texto">Academia F12<small>devtools na prática</small></span>
   </a>
-
-  <nav class="modos" id="modos" aria-label="Modos de treino"></nav>
-
-  <div class="placar" aria-label="Seu progresso">
-    <div class="placar-item"><strong id="pontos">0</strong><span>pontos</span></div>
-    <div class="placar-item"><strong id="feitas">0/10</strong><span>missões</span></div>
-    <button id="resetar" type="button" title="Apagar o progresso salvo neste navegador">Resetar</button>
+  <div class="placar">
+    <span><strong id="pontos">0</strong> <span class="rotulo">pontos</span></span>
+    <span><strong id="feitas">0/10</strong> <span class="rotulo">atividades</span></span>
+    <button id="resetar" type="button">resetar</button>
   </div>
-</header>
+</div></header>
 
-<main class="palco">
-  <aside class="trilha" aria-label="Missões do modo">
-    <div class="trilha-cabeca">
-      <h2 id="modo-titulo">Modo</h2>
-      <p id="modo-descricao"></p>
-    </div>
-    <ol class="lista-missoes" id="lista-missoes"></ol>
-    <p class="etica">⚖️ Só em páginas <strong>suas</strong> ou com <strong>autorização</strong>. Aqui dentro, fuce tudo — foi feito para isso.</p>
-  </aside>
-
-  <section class="bancada-palco" aria-live="polite">
-    <article class="cartao" id="cartao"></article>
-  </section>
+<main class="pagina">
+  <nav class="trilha" id="trilha" aria-label="Trilha de aulas"></nav>
+  <div class="conteudo" id="conteudo"></div>
 </main>
 
-<footer class="status">
-  <span>Academia F12 · projeto de estudos de Victor Viana</span>
-  <span class="status-dica">Aperte <kbd>F12</kbd> e comece · progresso salvo só no seu navegador</span>
-</footer>
+<footer class="rodape">Academia F12 · projeto de estudos de Victor Viana ·
+  treine só em páginas suas ou autorizadas — aqui dentro, fuce tudo.</footer>
 
 <script type="module" src="assets/js/app.js"></script>
 </body>

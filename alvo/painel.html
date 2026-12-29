@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clube+ — painel do assinante</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:#222}
+header{background:#312e81;color:#fff;padding:18px 24px}main{max-width:640px;margin:0 auto;padding:36px 24px}button{background:#4f46e5;color:#fff;border:none;padding:13px 22px;border-radius:9px;font-size:1rem}button:disabled{background:#c7c9d1;cursor:not-allowed}.flag{background:#ecfdf5;border:1px solid #6ee7b7;padding:14px 18px;border-radius:10px;font-family:monospace}
+.espantalho{position:fixed;right:10px;bottom:10px;background:#18392d;color:#faf9f4;
+  font-size:.72rem;padding:5px 11px;border-radius:99px;opacity:.85}
+</style></head><body>
+<header><strong>Clube+</strong> · painel do assinante</header>
+<main><h1>Olá, assinante!</h1>
+<p>Você tem <strong>1.250 pontos</strong> acumulados.</p>
+<p>O resgate de prêmios está temporariamente indisponível para o seu plano.</p>
+<button id="resgatar" disabled>Resgatar prêmio</button>
+<p id="revelacao" hidden class="flag"></p></main>
+<div class="espantalho">site espantalho · laboratório Academia F12</div>
+<script>
+document.getElementById('resgatar').addEventListener('click',()=>{
+  const r=document.getElementById('revelacao'); r.hidden=false;
+  r.textContent='Prêmio resgatado! O botão estava só desabilitado na tela. Flag: OKAMI{disabled_nao_e_cadeado}';
+});
+</script>
+</body></html>

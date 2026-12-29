@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotoPeças Central — Yamaha R3 2026</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:#222}
+header{background:#111827;color:#fff;padding:18px 24px;font-weight:700}main{max-width:760px;margin:0 auto;padding:32px 24px}.produto{display:flex;gap:24px;flex-wrap:wrap}.foto{font-size:7rem;background:#eef2ff;border-radius:16px;padding:24px}.preco{font-size:2rem;font-weight:800;color:#b91c1c}.flag{background:#ecfdf5;border:1px solid #6ee7b7;padding:14px 18px;border-radius:10px;font-family:monospace}
+.espantalho{position:fixed;right:10px;bottom:10px;background:#18392d;color:#faf9f4;
+  font-size:.72rem;padding:5px 11px;border-radius:99px;opacity:.85}
+</style></head><body>
+<header>🏍️ MotoPeças Central</header>
+<main><div class="produto"><div class="foto">🏍️</div>
+<div><h1>Yamaha R3 2026 — branca e azul</h1>
+<p>Zero km, pronta entrega, garantia de fábrica.</p>
+<p class="preco" id="preco">R$ 99.999,00</p>
+<p>à vista no Pix · ou 48x no cartão</p>
+<button>Comprar agora</button></div></div>
+<p id="revelacao" hidden class="flag"></p></main>
+<div class="espantalho">site espantalho · laboratório Academia F12</div>
+<script>
+const preco=document.getElementById('preco'), original=preco.textContent;
+new MutationObserver(()=>{ if(preco.textContent.trim()!==original){
+  const r=document.getElementById('revelacao'); r.hidden=false;
+  r.textContent='Você editou o preço na sua tela — o servidor nem ficou sabendo. Flag: OKAMI{preco_editado_nao_e_preco_real}';
+}}).observe(preco,{childList:true,characterData:true,subtree:true});
+</script>
+</body></html>
