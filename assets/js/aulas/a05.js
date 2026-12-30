@@ -1,5 +1,5 @@
 // Aula + atividade a05 — edite aqui; a academia renderiza sozinha.
-export default {
+const a05 = {
   "id": "a05",
   "modulo": "coleta",
   "titulo": "Oculto na tela, visível no código",

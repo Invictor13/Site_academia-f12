@@ -9,13 +9,29 @@ header{background:#374151;color:#f9fafb;padding:18px 24px;font-family:monospace}
 </style></head><body>
 <header>sistema-interno · v2.4</header>
 <main><h1>Sistema em manutenção</h1>
-<p>Voltamos em breve. Equipe de TI agradece a compreensão.</p></main>
+<p>Voltamos em breve. Equipe de TI agradece a compreensão.</p>
+<details><summary>Treino guiado pelo Console</summary>
+<p>Abra o Console. Digite o nome da função de treino abaixo, sem parênteses. Comece por <code>ajuda</code>.</p>
+<form method="dialog"><label>academia.<input required size="12" autocomplete="off">()</label>
+<button>Ver no Console</button></form><p role="status"></p></details></main>
 <div class="espantalho">site espantalho · laboratório Academia F12</div>
 <script>
 window.academia={
   ajuda(){ return 'Funções de debug esquecidas: tente academia.segredo()'; },
   segredo(){ return 'OKAMI{console_e_porta_aberta}'; }
 };
+document.querySelector("form").onsubmit=e=>{
+  e.preventDefault();
+  const nome=document.querySelector("input").value.trim();
+  const status=document.querySelector("[role=status]");
+  if(nome!=="ajuda" && nome!=="segredo"){
+    status.textContent="Função desconhecida. Comece por ajuda.";
+    return;
+  }
+  console.log(academia[nome]());
+  status.textContent="Confira o resultado no Console.";
+};
 console.log('%cPsst… tem um objeto chamado "academia" esperando no Console.','color:#4d7852;font-weight:bold');
 </script>
+<script defer src="../assets/js/voltar-lab.js"></script>
 </body></html>

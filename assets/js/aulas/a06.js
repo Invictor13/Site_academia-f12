@@ -1,5 +1,5 @@
 // Aula + atividade a06 — edite aqui; a academia renderiza sozinha.
-export default {
+const a06 = {
   "id": "a06",
   "modulo": "sessao",
   "titulo": "Vire admin pelo cookie",
@@ -15,3 +15,10 @@ export default {
   ],
   "defesa": "Cookie mora na máquina do visitante e ele edita. Defesa: permissão decidida no servidor; cookie só com ID de sessão HttpOnly."
 };
+
+if (location.protocol === 'file:') {
+  a06.titulo = 'Permissões no navegador • simulação';
+  a06.aula = '<p>Em sites, cookies podem guardar preferências ou identificar uma sessão. Nesta simulação local, o atributo <code>data-role</code> de <code>&lt;main&gt;</code> representa o valor de um cookie. O painel usa esse valor para decidir o que exibir.</p>';
+  a06.enunciado = 'No painel de treino, altere o papel simulado para admin e clique em Verificar meu acesso sem recarregar.';
+  a06.dicas = ['Abra Elements e localize main.', 'Edite o atributo data-role.', 'Troque user por admin e clique em Verificar meu acesso.'];
+}

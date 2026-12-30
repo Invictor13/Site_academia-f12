@@ -11,7 +11,17 @@ header{background:#7c2d12;color:#fff;padding:18px 24px}main{max-width:640px;marg
 <main><h1>Seu token de acesso</h1>
 <p>Guardamos seu token protegido por codificação avançada:</p>
 <p class="token">T0tBTUl7YmFzZTY0X25hb19lX2NyaXB0b2dyYWZpYX0=</p>
-<p>Ninguém consegue ler isso. 🔒</p></main>
+<p>Ninguém consegue ler isso. 🔒</p>
+<details><summary>Treino guiado pelo Console</summary>
+<p>Abra o Console e observe o resultado da função <code>atob</code> com o texto da página.</p>
+<button type="button">Decodificar no Console</button></details></main>
+<script>
+document.querySelector("button").onclick=()=>{
+  const token=document.querySelector(".token").textContent.trim();
+  console.log("atob(token) →",atob(token));
+};
+</script>
 <div class="espantalho">site espantalho · laboratório Academia F12</div>
 
+<script defer src="../assets/js/voltar-lab.js"></script>
 </body></html>

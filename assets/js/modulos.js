@@ -1,5 +1,7 @@
+const { MODULOS } = (() => {
+"use strict";
 // Módulos da trilha — módulo novo = uma entrada aqui.
-export const MODULOS = [
+const MODULOS = [
   {
     "id": "fundamentos",
     "titulo": "Módulo 1 · Fundamentos do F12",
@@ -26,3 +28,5 @@ export const MODULOS = [
     "descricao": "Código público, segredo de verdade e como se proteger."
   }
 ];
+return { MODULOS };
+})();

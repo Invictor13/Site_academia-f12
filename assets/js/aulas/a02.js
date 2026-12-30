@@ -1,5 +1,5 @@
 // Aula + atividade a02 — edite aqui; a academia renderiza sozinha.
-export default {
+const a02 = {
   "id": "a02",
   "modulo": "fundamentos",
   "titulo": "O DOM é seu (só na sua tela)",

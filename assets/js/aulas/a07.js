@@ -1,5 +1,5 @@
 // Aula + atividade a07 — edite aqui; a academia renderiza sozinha.
-export default {
+const a07 = {
   "id": "a07",
   "modulo": "sessao",
   "titulo": "Token no localStorage",

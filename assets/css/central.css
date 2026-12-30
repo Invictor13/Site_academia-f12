@@ -1,0 +1,180 @@
+/* Painel do aluno (com animação de decolagem/pouso circular),
+   acessibilidade (quieto) e impressão do certificado. */
+
+#flash-tela{
+  position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 88%,rgba(94,234,212,.26) 0%,rgba(6,16,30,.72) 55%,rgba(2,6,14,.88) 100%);
+}
+#flash-tela.piscar{animation:piscar-tela 420ms ease-out forwards}
+@keyframes piscar-tela{
+  0%{opacity:0}
+  18%{opacity:.95}
+  34%{opacity:.18}
+  52%{opacity:.7}
+  100%{opacity:0}
+}
+
+/* clone circular girando do rodapé até o centro (e voltando) */
+.orbe-painel{
+  position:fixed;z-index:60;pointer-events:none;
+  width:78px;height:78px;border-radius:50%;
+  border:3.5px solid #5eead4;
+  border-top-color:transparent;border-bottom-color:rgba(111,184,245,.9);
+  background:radial-gradient(circle,rgba(94,234,212,.22) 0%,rgba(6,16,30,.85) 70%);
+  box-shadow:0 0 32px rgba(94,234,212,.68),inset 0 0 18px rgba(94,234,212,.3);
+  transform-origin:center center;
+  will-change:transform,opacity;
+}
+
+#salto-bits{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:45;pointer-events:none;opacity:0;
+  transition:opacity 120ms ease-out;
+}
+#salto-bits.ativo{opacity:1}
+
+#painel{
+  width:min(94vw,680px);max-height:86vh;overflow:auto;margin:auto;
+  color:#dce8f8;
+  background:
+    radial-gradient(500px 240px at 15% -10%,rgba(94,234,212,.09),transparent 65%),
+    linear-gradient(155deg,#0c192b 0%,#060d18 100%);
+  border:1px solid rgba(94,234,212,.26);
+  border-radius:18px;
+  padding:clamp(18px,3vw,26px);
+  box-shadow:0 30px 100px rgba(0,0,0,.78),0 0 36px rgba(94,234,212,.08),inset 0 1px 0 rgba(255,255,255,.08);
+  opacity:0;transform:scale(.82);
+  transition:opacity 240ms cubic-bezier(.22,1,.36,1),transform 260ms cubic-bezier(.22,1,.36,1);
+}
+#painel.visivel{opacity:1;transform:scale(1)}
+#painel.saindo{opacity:0;transform:scale(.78);transition-duration:180ms}
+#painel::backdrop{background:rgba(2,6,14,.74);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+
+#painel header{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-bottom:14px;border-bottom:1px solid rgba(110,164,214,.18);
+}
+.painel-head-esq{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.painel-head-tag{color:#5eead4;font:700 .78rem var(--fonte-codigo);letter-spacing:.14em}
+.painel-patente-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;
+  background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.3);
+  color:#aef7ea;font:700 .68rem var(--fonte-codigo);letter-spacing:.08em;text-transform:uppercase;
+}
+#painel .painel-fechar{
+  background:rgba(255,255,255,.05);border:1px solid rgba(148,198,234,.22);
+  color:#cfe2f7;padding:5px 12px;border-radius:8px;font-size:.78rem;font-family:var(--fonte-ui);
+}
+#painel .painel-fechar:hover{border-color:#5eead4;color:#fff;background:rgba(94,234,212,.12)}
+
+#painel .painel-kpis{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 14px;
+}
+#painel .kpi{
+  background:rgba(255,255,255,.035);border:1px solid rgba(148,198,234,.14);
+  border-radius:11px;padding:11px 12px;display:flex;flex-direction:column;gap:3px;
+}
+#painel .kpi span{font:600 .62rem var(--fonte-codigo);letter-spacing:.11em;color:#7899bc;text-transform:uppercase}
+#painel .kpi strong{font-size:1.12rem;color:#f4f9ff;font-variant-numeric:tabular-nums;line-height:1.1}
+#painel .kpi-destaque{border-color:rgba(94,234,212,.28);background:rgba(94,234,212,.05)}
+#painel .kpi-destaque strong{color:#6df0dc}
+
+.painel-barra-wrap{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.painel-barra{flex:1;height:7px;border-radius:99px;background:rgba(130,175,215,.16);overflow:hidden}
+.painel-barra i{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#38bdf8,#5eead4);
+  box-shadow:0 0 10px rgba(94,234,212,.55);
+  transition:width 420ms cubic-bezier(.22,1,.36,1)}
+.painel-pct{font:700 .74rem var(--fonte-codigo);color:#8be8db;font-variant-numeric:tabular-nums}
+
+/* selos em chips visuais */
+.painel-secao-titulo{
+  font:700 .66rem var(--fonte-codigo);letter-spacing:.12em;color:#7495b8;
+  text-transform:uppercase;margin:14px 0 8px;
+}
+.painel-selos-grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.selo-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;
+  font-size:.73rem;font-weight:600;
+  background:rgba(255,255,255,.03);border:1px solid rgba(130,165,205,.15);color:#5a7491;
+}
+.selo-chip.on{
+  background:rgba(94,234,212,.1);border-color:rgba(94,234,212,.34);color:#b9f9ee;
+}
+
+/* grade visual dos 12 módulos */
+.painel-modulos-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:4px 0 10px;
+}
+.pmod{
+  background:rgba(255,255,255,.03);border:1px solid rgba(130,165,205,.14);
+  border-radius:8px;padding:7px 9px;display:flex;flex-direction:column;gap:5px;
+}
+.pmod.ok{border-color:rgba(94,234,212,.32);background:rgba(94,234,212,.05)}
+.pmod-top{display:flex;justify-content:space-between;align-items:center;gap:4px;
+  font:600 .66rem var(--fonte-codigo);color:#9bb8d6}
+.pmod-top strong{color:#dcebfb;font-weight:700;font-variant-numeric:tabular-nums}
+.pmod-nome{font-size:.73rem;color:#c9dcf2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmod-bar{height:3px;border-radius:99px;background:rgba(130,175,215,.16);overflow:hidden}
+.pmod-bar i{display:block;height:100%;border-radius:99px;background:#5eead4}
+
+/* accordions */
+#painel summary{
+  cursor:pointer;padding:11px 0;color:#cfe4f7;font:650 .84rem var(--fonte-ui);
+  list-style:none;display:flex;align-items:center;justify-content:space-between;
+}
+#painel summary::after{content:"+";color:#5eead4;font-family:var(--fonte-codigo);font-size:1rem}
+#painel details[open] summary::after{content:"−"}
+#painel details{border-bottom:1px solid rgba(110,164,214,.15)}
+#painel details p{margin:4px 0 9px;font-size:.82rem;line-height:1.45;color:#adc6e0}
+#painel b{color:#75efdb;font-family:var(--fonte-codigo);font-size:.8rem}
+.glossario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:10px}
+.glossario-item{
+  background:rgba(255,255,255,.03);border:1px solid rgba(130,165,205,.12);
+  border-radius:8px;padding:7px 9px;font-size:.78rem;line-height:1.4;color:#a9c3df;
+}
+.glossario-item b{display:block;margin-bottom:2px}
+
+/* rodapé do modal: switches modernos e ações */
+.painel-base{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:16px;padding-top:14px;border-top:1px solid rgba(110,164,214,.16);
+}
+.painel-switches{display:flex;gap:14px;flex-wrap:wrap}
+.switch-label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:.8rem;color:#b8d1eb}
+.switch-label input{appearance:none;-webkit-appearance:none;width:32px;height:18px;border-radius:99px;
+  background:rgba(130,165,205,.24);border:1px solid rgba(130,165,205,.28);
+  position:relative;cursor:pointer;transition:background var(--transicao),border-color var(--transicao)}
+.switch-label input::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;
+  border-radius:50%;background:#d8eaff;transition:transform var(--transicao),background var(--transicao)}
+.switch-label input:checked{background:rgba(94,234,212,.3);border-color:#5eead4}
+.switch-label input:checked::after{transform:translateX(14px);background:#5eead4}
+
+.painel-acoes{display:flex;gap:7px;flex-wrap:wrap}
+#painel button,#painel input:not([type=checkbox]){
+  color:#d8eaff;background:#12243c;border:1px solid rgba(110,164,214,.3);
+  padding:6px 11px;border-radius:8px;font:inherit;font-size:.79rem;max-width:100%;
+  transition:border-color var(--transicao),background var(--transicao),color var(--transicao);
+}
+#painel button:hover,#painel button:focus-visible{border-color:#5eead4;background:#17304f;color:#fff}
+#painel #resetar{color:#ffb4a2;border-color:rgba(255,150,130,.28)}
+#painel #resetar:hover{border-color:#ff8f75;background:rgba(255,110,85,.14);color:#ffd2c7}
+#painel #statusPainel{font-size:.78rem;color:#78cfc3;margin-top:6px;min-height:1.1em}
+#painel form{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+#painel form input{flex:1 1 180px}
+
+.quieto *,.quieto *::before,.quieto *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+.quieto .sintonizando canvas{display:none}
+
+@media(max-width:600px){
+  #painel .painel-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .painel-modulos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .glossario-grid{grid-template-columns:1fr}
+}
+
+#certificado{display:none}
+@media print{
+  body:has(#certificado:not([hidden]))>*:not(#certificado),body::before,body::after{display:none!important}
+  #certificado:not([hidden]){display:block;background:white;color:#132a42;text-align:center;padding:15mm 8mm;border:5px double #145974;overflow-wrap:anywhere}
+  #certificado h1,#certificado h2,#certificado p{color:#132a42;margin:12mm 0}
+}

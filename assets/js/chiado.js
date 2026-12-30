@@ -1,3 +1,5 @@
+const { ligarChiado, desligarChiado } = (() => {
+"use strict";
 // Chiado de TV fora do ar — um único gerador de ruído alimenta
 // todos os terminais bloqueados (leve: canvas pequeno, ~12 fps).
 const LARGURA = 112, ALTURA = 84, INTERVALO = 84; // ms entre quadros
@@ -39,18 +41,20 @@ function gerarQuadro() {
 }
 
 // Liga o chiado nos canvas dados; devolve função para desligar.
-export function ligarChiado(canvases) {
+function ligarChiado(canvases) {
   desligarChiado();
   telas = [...canvases];
   if (!telas.length) return desligarChiado;
   gerarQuadro();
-  if (!reduzMovimento()) {
+  if (!reduzMovimento() && !Central.config.quieto) {
     timer = setInterval(() => { if (!document.hidden) gerarQuadro(); }, INTERVALO);
   }
   return desligarChiado;
 }
 
-export function desligarChiado() {
+function desligarChiado() {
   if (timer) clearInterval(timer);
   timer = null; telas = [];
 }
+return { ligarChiado, desligarChiado };
+})();

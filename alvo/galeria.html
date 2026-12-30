@@ -9,7 +9,7 @@ header{padding:22px 24px;border-bottom:1px solid #e5e7eb}main{max-width:760px;ma
 </style></head><body>
 <header><strong>📷 Studio Foto Arte</strong></header>
 <main><h1>Foto em destaque da semana</h1>
-<img id="foto" src="https://picsum.photos/seed/errada/720/420" alt="Foto em destaque">
+<img id="foto" src="../assets/serra.svg" alt="Foto em destaque">
 <p>Curadoria do estúdio — troque pela sua favorita se não gostar. 😉</p>
 <p id="revelacao" hidden class="flag"></p></main>
 <div class="espantalho">site espantalho · laboratório Academia F12</div>
@@ -20,4 +20,5 @@ new MutationObserver(()=>{ if(foto.src!==original){
   r.textContent='Foto trocada pelo src! Print de tela não prova nada. Flag: OKAMI{src_trocado_foto_trocada}';
 }}).observe(foto,{attributes:true,attributeFilter:['src']});
 </script>
+<script defer src="../assets/js/voltar-lab.js"></script>
 </body></html>

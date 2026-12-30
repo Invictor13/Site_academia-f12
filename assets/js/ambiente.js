@@ -1,3 +1,5 @@
+const { ligarAmbiente, desligarAmbiente } = (() => {
+"use strict";
 // Ambientação: parede escura de terminal de vigilância — grade de
 // fósforo bem sutil, linhas de log desfocadas subindo devagar ao
 // fundo e uma faixa de scanline ambiente atravessando a sala.
@@ -34,19 +36,19 @@ function dimensionar() {
 
 function quadro() {
   const { width: W, height: H } = canvas;
-  ctx.fillStyle = "#04080f";
+  ctx.fillStyle = "#03070e";
   ctx.fillRect(0, 0, W, H);
 
-  // grade de fósforo: pontos apagados de tela CRT desligada
-  ctx.fillStyle = "rgba(94,234,212,.045)";
-  for (let x = 12; x < W; x += 24)
-    for (let y = 12; y < H; y += 24) ctx.fillRect(x, y, 1.4, 1.4);
+  // grade de fósforo: pontos discretos de tela CRT
+  ctx.fillStyle = "rgba(94,234,212,.032)";
+  for (let x = 14; x < W; x += 26)
+    for (let y = 14; y < H; y += 26) ctx.fillRect(x, y, 1.3, 1.3);
 
   // linhas de log desfocadas subindo devagar (terminal ao fundo)
   ctx.font = "8px ui-monospace, Consolas, monospace";
   const larguraCol = W / Math.max(2, Math.floor(W / 260));
   for (const l of linhas) {
-    ctx.fillStyle = `rgba(110,220,190,${l.alfa.toFixed(3)})`;
+    ctx.fillStyle = `rgba(110,220,190,${(l.alfa * .72).toFixed(3)})`;
     ctx.fillText(l.texto, 18 + l.col * larguraCol, l.y);
     l.y -= l.vel;
     if (l.y < -12) {
@@ -66,21 +68,23 @@ function quadro() {
   if (faixaY > H + 60) faixaY = -60;
 }
 
-export function ligarAmbiente(el) {
+function ligarAmbiente(el) {
   desligarAmbiente();
   if (!el) return;
   canvas = el; ctx = canvas.getContext("2d");
   dimensionar();
   quadro();
-  if (!reduzMovimento()) {
+  if (!reduzMovimento() && !Central.config.quieto) {
     timer = setInterval(() => { if (!document.hidden) quadro(); }, 80);
   }
   addEventListener("resize", dimensionar);
 }
 
-export function desligarAmbiente() {
+function desligarAmbiente() {
   if (timer) clearInterval(timer);
   timer = null;
   removeEventListener("resize", dimensionar);
   canvas = null; ctx = null;
 }
+return { ligarAmbiente, desligarAmbiente };
+})();

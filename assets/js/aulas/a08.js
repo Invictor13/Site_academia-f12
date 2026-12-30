@@ -1,5 +1,5 @@
 // Aula + atividade a08 — edite aqui; a academia renderiza sozinha.
-export default {
+const a08 = {
   "id": "a08",
   "modulo": "rede",
   "titulo": "A rede conta tudo",
@@ -15,3 +15,9 @@ export default {
   ],
   "defesa": "A resposta da API é legível por quem visita. Defesa: autorização no servidor e só os dados necessários na resposta."
 };
+
+if (location.protocol === 'file:') {
+  a08.aula = '<p>Em um site, a aba Network mostra requisições e respostas HTTP. Aqui o navegador abre um arquivo JSON local com mais dados do que a previsão exibe. Não há servidor HTTP, então o erro 404 é simulado.</p>';
+  a08.enunciado = 'Abra Network → All, atualize a previsão e procure a flag em dados.json. Depois veja o erro simulado na previsão de amanhã.';
+  a08.dicas = ['Abra Network antes de atualizar a previsão.', 'Selecione dados.json e veja Response.', 'Se o navegador não exibir a resposta, use o link abaixo dos botões.'];
+}

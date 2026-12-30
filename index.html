@@ -6,31 +6,77 @@
 <title>Academia F12 — aprenda DevTools na prática</title>
 <meta name="description" content="Guia prático em português, do básico ao avançado: como informações vazam pelo F12/DevTools e como se proteger, com sites espantalho para treinar.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2308121e'/%3E%3Crect x='9' y='12' width='46' height='34' rx='5' fill='none' stroke='%235eead4' stroke-width='4'/%3E%3Cpath d='M24 24l-7 6 7 6M40 24l7 6-7 6' stroke='%235eead4' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='54' r='3.5' fill='%235eead4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/layout.css">
-<link rel="stylesheet" href="assets/css/componentes.css">
-<link rel="stylesheet" href="assets/css/terminais.css">
+<link rel="stylesheet" href="assets/css/base.css?v=10">
+<link rel="stylesheet" href="assets/css/layout.css?v=10">
+<link rel="stylesheet" href="assets/css/componentes.css?v=16">
+<link rel="stylesheet" href="assets/css/terminais.css?v=12">
+<link rel="stylesheet" href="assets/css/central.css?v=10">
 </head>
 <body class="vista-parede">
-<header class="topo"><div class="topo-interno">
-  <a class="marca" href="./" aria-label="Academia F12 — início">
-    <span class="marca-emblema" aria-hidden="true">&lt;/&gt;</span>
-    <span class="marca-texto">Academia F12<small>devtools na prática</small></span>
+<header class="topo">
+  <a class="marca-letreiro" href="./" aria-label="Academia F12 — DevTools na prática">
+    <span class="letreiro-slot letreiro-a">
+      <span class="letreiro-tag">&lt;/&gt;</span><span class="letreiro-titulo">ACADEMIA F12</span>
+    </span>
+    <span class="letreiro-slot letreiro-b" aria-hidden="true">
+      <span class="letreiro-sub">DEVTOOLS NA PRÁTICA</span>
+    </span>
   </a>
-  <div class="placar">
-    <span class="relogio-osd" id="relogio" aria-hidden="true">--:--:--</span>
-    <span><strong id="pontos">0</strong> <span class="rotulo">pontos</span></span>
-    <span><strong id="feitas">0/10</strong> <span class="rotulo">canais</span></span>
-    <button id="resetar" type="button">resetar</button>
-  </div>
-</div></header>
+</header>
 
+<canvas id="salto-bits" aria-hidden="true"></canvas>
+<div id="flash-tela" aria-hidden="true"></div>
 <div id="osd" aria-hidden="true"></div>
 <main id="app"></main>
+<dialog id="painel" aria-label="Painel do aluno"></dialog>
+<section id="certificado" hidden></section>
 
-<footer class="rodape">Academia F12 · projeto de estudos de Victor Viana ·
-  treine só em páginas suas ou autorizadas — aqui dentro, fuce tudo.</footer>
+<footer class="rodape"><div class="rodape-interno">
+  <div class="rodape-circulos" role="status" aria-label="Progresso geral">
+    <button type="button" class="circulo-stat" id="stat-modulos" title="Módulos concluídos — clique para abrir o painel do aluno">
+      <svg class="circulo-svg" viewBox="0 0 80 80" aria-hidden="true">
+        <circle class="circulo-trilho" cx="40" cy="40" r="34"/>
+        <circle class="circulo-arco" id="arco-modulos" cx="40" cy="40" r="34" stroke-dasharray="213.63" stroke-dashoffset="213.63"/>
+      </svg>
+      <span class="circulo-conteudo">
+        <strong id="qtd-modulos">0/12</strong>
+        <small>MÓDULOS</small>
+      </span>
+    </button>
+    <button type="button" class="circulo-stat" id="stat-aulas" title="Aulas concluídas — clique para abrir o painel do aluno">
+      <svg class="circulo-svg" viewBox="0 0 80 80" aria-hidden="true">
+        <circle class="circulo-trilho" cx="40" cy="40" r="34"/>
+        <circle class="circulo-arco" id="arco-aulas" cx="40" cy="40" r="34" stroke-dasharray="213.63" stroke-dashoffset="213.63"/>
+      </svg>
+      <span class="circulo-conteudo">
+        <strong id="qtd-aulas">0/50</strong>
+        <small>AULAS</small>
+      </span>
+    </button>
+  </div>
+</div></footer>
 
-<script type="module" src="assets/js/app.js"></script>
+<!-- Scripts clássicos em ordem para funcionar também via file:// -->
+<script defer src="assets/js/estado.js?v=10"></script>
+<script defer src="assets/js/chiado.js?v=10"></script>
+<script defer src="assets/js/ambiente.js?v=10"></script>
+<script defer src="assets/js/abertura.js?v=10"></script>
+<script defer src="assets/js/transicao.js?v=10"></script>
+<script defer src="assets/js/okami.js?v=14"></script>
+<script defer src="assets/js/modulos.js?v=10"></script>
+<script defer src="assets/js/aulas/a01.js?v=10"></script>
+<script defer src="assets/js/aulas/a02.js?v=10"></script>
+<script defer src="assets/js/aulas/a03.js?v=10"></script>
+<script defer src="assets/js/aulas/a04.js?v=10"></script>
+<script defer src="assets/js/aulas/a05.js?v=10"></script>
+<script defer src="assets/js/aulas/a06.js?v=10"></script>
+<script defer src="assets/js/aulas/a07.js?v=10"></script>
+<script defer src="assets/js/aulas/a08.js?v=10"></script>
+<script defer src="assets/js/aulas/a09.js?v=10"></script>
+<script defer src="assets/js/aulas/a10.js?v=10"></script>
+<script defer src="assets/js/oficinas.js?v=10"></script>
+<script defer src="assets/js/registro.js?v=10"></script>
+<script defer src="assets/js/central.js?v=10"></script>
+<script defer src="assets/js/app.js?v=16"></script>
 </body>
 </html>

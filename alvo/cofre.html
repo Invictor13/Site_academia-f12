@@ -13,8 +13,14 @@ header{background:#065f46;color:#fff;padding:18px 24px}main{max-width:640px;marg
 <p>Saldo: <strong>R$ ••••••</strong></p></main>
 <div class="espantalho">site espantalho · laboratório Academia F12</div>
 <script>
-localStorage.setItem('tema','claro');
-localStorage.setItem('idioma','pt-BR');
-localStorage.setItem('token_sessao','OKAMI{localstorage_nao_e_cofre}');
+const dados = {tema:'claro', idioma:'pt-BR', token_sessao:'OKAMI{localstorage_nao_e_cofre}'};
+try {
+  for (const [chave, valor] of Object.entries(dados)) localStorage.setItem("f12.cofre."+chave, valor);
+} catch {
+  document.querySelector('main').insertAdjacentHTML('beforeend',
+    '<p>Armazenamento bloqueado. Veja a simulação na aba Console do F12.</p>');
+  console.table(dados);
+}
 </script>
+<script defer src="../assets/js/voltar-lab.js"></script>
 </body></html>

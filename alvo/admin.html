@@ -14,14 +14,21 @@ header{background:#0f172a;color:#e2e8f0;padding:18px 24px}main{max-width:640px;m
 <p id="revelacao" hidden class="flag"></p></main>
 <div class="espantalho">site espantalho · laboratório Academia F12</div>
 <script>
-if(!document.cookie.includes('role=')) document.cookie='role=user; path=/';
+const local = location.protocol === 'file:';
+if (local) {
+  document.querySelector('main').dataset.role = 'user';
+  document.querySelector('h1').insertAdjacentHTML('afterend',
+    '<p>Cookie simulado no modo local. Inspecione o atributo data-role de &lt;main&gt;.</p>');
+} else if(!document.cookie.includes('role=')) document.cookie='role=user; path=/';
 function verificar(){
-  const admin=document.cookie.split(';').some(c=>c.trim()==='role=admin');
+  const admin = local ? document.querySelector('main').dataset.role === 'admin'
+                      : document.cookie.split(';').some(c=>c.trim()==='role=admin');
   const s=document.getElementById('status'), r=document.getElementById('revelacao');
   if(admin){ s.textContent='Bem-vindo, administrador.'; r.hidden=false;
-    r.textContent='Acesso total liberado pelo cookie. Flag: OKAMI{nunca_confie_no_cliente}';
+    r.textContent='Acesso total liberado. Flag: OKAMI{nunca_confie_no_cliente}';
   } else { s.textContent='Acesso negado: você é usuário comum (role=user).'; r.hidden=true; }
 }
 document.getElementById('verificar').addEventListener('click',verificar); verificar();
 </script>
+<script defer src="../assets/js/voltar-lab.js"></script>
 </body></html>

@@ -1,5 +1,5 @@
 // Aula + atividade a01 — edite aqui; a academia renderiza sozinha.
-export default {
+const a01 = {
   "id": "a01",
   "modulo": "fundamentos",
   "titulo": "O código-fonte conta tudo",

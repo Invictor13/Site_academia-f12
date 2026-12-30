@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratório · Academia F12</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08111f;color:#d9e7fa;font:16px/1.55 system-ui}
+main{max-width:800px;margin:5vh auto;padding:20px}header,small,output{color:#65efd4;font:700 14px/1.6 monospace;letter-spacing:.08em}
+section{background:#101e33;border:1px solid #294363;border-radius:16px;padding:clamp(16px,4vw,32px);margin:20px 0}
+button,input,pre,code{font:inherit;border:1px solid #456083;border-radius:8px;padding:10px 14px;background:#091627;color:inherit;max-width:100%;margin:4px 0}
+pre,code{display:block;font-family:monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+button{cursor:pointer}button:hover,button:focus-visible,button[aria-pressed=true]{background:#5eead4;color:#08111f}
+#fonte{background:#eef4fb;color:#132a42}#fonte pre,#fonte button{background:#163557;color:white}
+#fonte strong{display:block;font-size:2rem}#decisao button{display:block;width:100%;text-align:left}
+output{display:block;overflow-wrap:anywhere;margin:16px 0}#flag{user-select:all;font-size:18px}h1{line-height:1.15}
+</style>
+<main><header>ACADEMIA F12 / <span id="canal"></span> · DADOS FICTÍCIOS</header>
+<h1>Abra a atividade pela academia</h1><p id="tarefa"></p>
+<section id="fonte"></section>
+<section><small>01 / EVIDÊNCIA</small>
+<form><label for="valor">Valor encontrado</label><br><input id="valor" required autocomplete="off"> <button>Conferir</button></form>
+<output id="aviso"></output>
+<div id="decisao" hidden><small>02 / DECISÃO DE DEFESA</small><h2></h2></div>
+<output id="feedback"></output><output id="flag"></output></section>
+<button onclick="location.reload()">Reiniciar atividade</button></main>
+<script src="../assets/js/oficinas.js"></script><script src="oficina.js"></script><script defer src="../assets/js/voltar-lab.js"></script></html>

@@ -1,9 +1,11 @@
+const { tocarAbertura } = (() => {
+"use strict";
 // Abertura: a tela inteira em chiado, como uma TV sintonizando.
 // A estática vai se resolvendo até revelar a marca; clique ou tecla pula.
 // Leve (canvas pequeno esticado) e curta (~2,4 s).
 const LARGURA = 192, ALTURA = 120, DURACAO = 2400;
 
-export function tocarAbertura(canvas, marca, aoTerminar) {
+function tocarAbertura(canvas, marca, aoTerminar) {
   const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let raf = null, encerrado = false;
   const inicio = performance.now();
@@ -31,8 +33,6 @@ export function tocarAbertura(canvas, marca, aoTerminar) {
     const d = img.data;
     const faixa = ((agora / 7) % (ALTURA + 30)) - 15;
     for (let y = 0; y < ALTURA; y++) {
-      // rasgo horizontal que diminui conforme sintoniza
-      const rasgo = Math.sin(y * .55 + agora / 90) * 14 * forca;
       for (let x = 0; x < LARGURA; x++) {
         const i = (y * LARGURA + x) * 4;
         const ruido = Math.random() * 255;
@@ -43,7 +43,6 @@ export function tocarAbertura(canvas, marca, aoTerminar) {
         d[i + 1] = v * .95 + ganhoFaixa;
         d[i + 2] = v * 1.12 + 14 * (1 - forca) + ganhoFaixa;
         d[i + 3] = 255;
-        void rasgo;
       }
     }
     ctx.putImageData(img, 0, 0);
@@ -57,3 +56,5 @@ export function tocarAbertura(canvas, marca, aoTerminar) {
   raf = requestAnimationFrame(quadro);
   return encerrar;
 }
+return { tocarAbertura };
+})();

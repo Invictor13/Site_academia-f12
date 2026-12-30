@@ -11,16 +11,31 @@ header{background:#075985;color:#fff;padding:18px 24px}main{max-width:640px;marg
 <main><h1>Previsão de hoje</h1>
 <p id="resultado">Clique para atualizar a previsão.</p>
 <button id="buscar">Atualizar previsão</button>
-<button id="quebrar">Ver maré de amanhã</button></main>
+<button id="quebrar">Ver maré de amanhã</button>
+<p id="local" hidden>Modo local · Veja dados.json em Network → All ou
+<a href="../assets/dados.json" target="_blank" rel="noopener">abra a resposta local</a>.</p>
+<iframe hidden title="Resposta local" id="resposta"></iframe></main>
 <div class="espantalho">site espantalho · laboratório Academia F12</div>
 <script>
+const local = location.protocol === 'file:';
 document.getElementById('buscar').addEventListener('click',async()=>{
-  const r=await fetch('../assets/dados.json'); const d=await r.json();
+  if (local) {
+    document.getElementById('resposta').src = '../assets/dados.json';
+    document.getElementById('local').hidden = false;
+  } else {
+    const r = await fetch('../assets/dados.json');
+    await r.json();
+  }
   document.getElementById('resultado').textContent='Ensolarado, 31°C, maré baixa às 14h20. (O resto da resposta, só a Network viu.)';
 });
 document.getElementById('quebrar').addEventListener('click',async()=>{
-  const r=await fetch('../assets/mare-amanha.json');
+  if (local) {
+    document.getElementById('resultado').textContent = 'Simulação local de HTTP 404 — previsão não encontrada.';
+    return;
+  }
+  await fetch('../assets/mare-amanha.json');
   document.getElementById('resultado').textContent='Ops, não conseguimos buscar a maré de amanhã. Veja o status na Network.';
 });
 </script>
+<script defer src="../assets/js/voltar-lab.js"></script>
 </body></html>

@@ -1,5 +1,5 @@
 // Aula + atividade a04 — edite aqui; a academia renderiza sozinha.
-export default {
+const a04 = {
   "id": "a04",
   "modulo": "coleta",
   "titulo": "Botão disabled não é cadeado",
